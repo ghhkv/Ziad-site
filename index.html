@@ -3,239 +3,456 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝒁𝑰𝑨𝑫 | ^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^°</title>
+  <title>𝒁𝑰𝑨𝑫 | مصنع الأدوات والأكواد</title>
   <style>
     :root {
-      --bg: #090d16;
-      --card: #111827;
-      --card-border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.14);
+      --bg: #070b14;
+      --card: #101726;
+      --card-2: #0a0f1c;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
       --cyan: #38bdf8;
+      --green: #10b981;
+      --purple: #a78bfa;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #172036 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #17233d 0%, var(--bg) 58%);
       color: var(--text);
-      line-height: 1.7;
-      padding: 20px 14px 48px;
-      min-height: 100vh;
+      padding: 14px 12px 54px;
+      line-height: 1.65;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .container { max-width: 820px; margin: 0 auto; }
 
     .hero {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.92));
-      border: 1px solid var(--card-border);
+      background: linear-gradient(145deg, #111827, #090e1a);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 26px 20px;
+      padding: 20px 16px;
       text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     }
 
     .badge {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      padding: 3px 12px;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 12px;
       direction: ltr;
+      margin-bottom: 8px;
     }
 
-    h1 {
-      font-size: 2rem;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      color: #ffffff;
-    }
-
-    .handle {
-      color: var(--cyan);
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-      direction: ltr;
-    }
-
-    .bio {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 560px;
-      margin: 0 auto 18px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #111827;
-    }
-
-    .btn-secondary {
-      background: #1f2937;
-      color: var(--text);
-      border: 1px solid #374151;
-    }
+    h1 { font-size: 1.75rem; color: #fff; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
     .card h2 {
-      font-size: 1.15rem;
+      font-size: 1.06rem;
+      color: var(--gold);
       margin-bottom: 12px;
-      color: var(--accent);
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-    }
-
-    .project-title {
-      font-size: 1.08rem;
+    label {
+      display: block;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #ffffff;
+      color: #e2e8f0;
       margin-bottom: 6px;
-      direction: ltr;
-      text-align: right;
     }
 
-    .project-desc {
-      color: var(--muted);
-      font-size: 0.94rem;
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
       margin-bottom: 12px;
+      font-family: inherit;
     }
 
-    .stats {
+    textarea { min-height: 95px; resize: vertical; }
+
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .stat-box {
-      background: #0b1120;
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-cyan { background: var(--cyan); color: #082f49; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+
+    .code-box {
+      width: 100%;
+      min-height: 210px;
+      background: #050811;
+      color: #e2e8f0;
       border: 1px solid #1e293b;
       border-radius: 12px;
       padding: 12px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--cyan);
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.84rem;
-      margin-top: 24px;
+      direction: ltr;
+      text-align: left;
+      white-space: pre;
+      overflow: auto;
     }
+
+    iframe.preview {
+      width: 100%;
+      min-height: 260px;
+      background: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .tool-card {
+      background: var(--card-2);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tool-title { color: var(--cyan); font-weight: 800; font-size: 0.95rem; }
+    .tool-meta { color: var(--muted); font-size: 0.8rem; margin: 4px 0 8px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <section class="hero">
-      <div class="badge">PYTHON • AI AGENTS • GAME DEV</div>
-      <h1>𝒁𝑰𝑨𝑫</h1>
-      <div class="handle">^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^°</div>
-      <p class="bio">
-        مطور ومهتم ببرمجة Python وبناء أنظمة الذكاء الاصطناعي والوكلاء وتطوير ميكانيكيات الألعاب والتصاميم الرقمية.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#project">مشروع Ps-Agent-v4</a>
-        <a class="btn btn-secondary" href="#skills">المهارات والاهتمامات</a>
-      </div>
-    </section>
+    <header class="hero">
+      <div class="badge">^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^°</div>
+      <h1>𝒁𝑰𝑨𝑫 • مصنع الأدوات والأكواد</h1>
+      <p class="sub">اطلب الأداة أو الكود، حدد نوعه وطريقة استخدامه، وولّده واحفظه على GitHub</p>
+    </header>
 
-    <section id="skills" class="card">
-      <h2>المهارات والاهتمامات</h2>
-      <div class="tags">
-        <span class="tag">Python Programming</span>
-        <span class="tag">AI Agents & Workflows</span>
-        <span class="tag">Game Mechanics</span>
-        <span class="tag">Custom Graphics & Typography</span>
-        <span class="tag">Mobile Dev & Scripting</span>
-      </div>
-    </section>
+    <section class="card">
+      <h2>1. حدد الأداة أو الكود المطلوب</h2>
 
-    <section id="project" class="card">
-      <h2>أبرز المشاريع</h2>
-      <div class="project-title">Ps-Agent-v4</div>
-      <p class="project-desc">
-        هيكل مشروع وكيل ذكاء اصطناعي بلغة Python يضم النواة (`core`)، المفسر والأدوات (`interpreter`)، ربط الواجهات (`api` و `MCP`)، ومنظومة التوجيه والمهارات (`ps`).
-      </p>
-      <div class="stats">
-        <div class="stat-box">
-          <div class="stat-num">1,102</div>
-          <div class="stat-label">إجمالي عناصر الأرشيف</div>
+      <div class="grid-2">
+        <div>
+          <label for="reqName">اسم الأداة / المشروع</label>
+          <input id="reqName" type="text" placeholder="مثال: حاسبة نقاط أو لعبة بايثون" />
         </div>
-        <div class="stat-box">
-          <div class="stat-num">Python</div>
-          <div class="stat-label">اللغة الأساسية</div>
+        <div>
+          <label for="fileName">اسم الملف لحفظه في GitHub</label>
+          <input id="fileName" type="text" placeholder="مثال: my_tool.html أو game.py" />
         </div>
       </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="reqType">نوع الأداة أو الكود</label>
+          <select id="reqType">
+            <option value="web_tool">أداة ويب تفاعلية (HTML / CSS / JS)</option>
+            <option value="python_tool">سكربت أو لعبة Python</option>
+            <option value="prompt_agent">أمر / وكيل ذكي مخصص (Agent Prompt)</option>
+            <option value="study_tool">أداة مذاكرة وتلخيص</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="reqMode">طريقة الاستخدام</label>
+          <select id="reqMode">
+            <option value="مباشر وسريع">مباشر وسريع</option>
+            <option value="تفاعلي خطوة بخطوة">تفاعلي خطوة بخطوة</option>
+            <option value="جاهز للتعديل والتطوير">جاهز للتعديل والتطوير</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="reqSpec">وصف اللي إنت عايز يبنيه بالظبط</label>
+      <textarea id="reqSpec" placeholder="اكتب تفاصيل الأداة أو الكود اللي عايزه يشتغل، المدخلات، والنتيجة المتوقعة..."></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="buildToolOrCode()">بناء الأداة / الكود الآن</button>
+        <button class="btn btn-green" onclick="saveBuiltTool()">حفظ في مكتبتي</button>
+      </div>
     </section>
 
-    <footer>
-      صُنع بواسطة 𝒁𝑰𝑨𝑫 • ^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^°
-    </footer>
+    <section class="card">
+      <h2>2. الكود أو الناتج الجاهز</h2>
+      <textarea id="codeOutput" class="code-box" spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-cyan" onclick="copyCode()">نسخ الكود</button>
+        <button class="btn btn-dark" onclick="previewWebCode()">معاينة (لو كود HTML/Web)</button>
+      </div>
+      <iframe id="webPreview" class="preview" title="معاينة الأداة"></iframe>
+    </section>
+
+    <section class="card">
+      <h2>3. مكتبة الأدوات اللي بنيتها</h2>
+      <div id="libraryList"></div>
+    </section>
   </div>
+
+  <script>
+    function slugifyName(name, type) {
+      const clean = (name || 'custom_tool')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'custom_tool';
+      if (type === 'python_tool') return clean + '.py';
+      if (type === 'prompt_agent') return clean + '.txt';
+      return clean + '.html';
+    }
+
+    function buildToolOrCode() {
+      const name = document.getElementById('reqName').value.trim() || 'أداة زياد';
+      const type = document.getElementById('reqType').value;
+      const mode = document.getElementById('reqMode').value;
+      const spec = document.getElementById('reqSpec').value.trim() || 'أداة مخصصة حسب طلب المستخدم';
+      let fName = document.getElementById('fileName').value.trim();
+      if (!fName) {
+        fName = slugifyName(name, type);
+        document.getElementById('fileName').value = fName;
+      }
+
+      let output = '';
+
+      if (type === 'python_tool') {
+        output = `# ==========================================
+# Tool Name : ${name}
+# Mode      : ${mode}
+# Author    : ZIAD (^°GOLDENTEAM^°)
+# Spec      : ${spec}
+# ==========================================
+
+def run_tool():
+    print(f"=== تشغيل الأداة: ${name} ===")
+    print("طريقة الاستخدام: ${mode}")
+    history = []
+
+    while True:
+        user_input = input("\\nاكتب أمرك أو بياناتك (أو اكتب 'exit' للخروج): ").strip()
+        if user_input.lower() == "exit":
+            print("تم إنهاء الأداة بنجاح.")
+            break
+        if not user_input:
+            print("من فضلك أدخل قيمة صالحة.")
+            continue
+
+        result = f"[${name} | ${mode}] تم استلام: {user_input}"
+        history.append(result)
+        print("النتيجة:", result)
+
+    return history
+
+if __name__ == "__main__":
+    run_tool()
+`;
+      } else if (type === 'prompt_agent') {
+        output = `==================================================
+اسم الأداة / الوكيل: ${name}
+طريقة الاستخدام: ${mode}
+المطور: 𝒁𝑰𝑨𝑫 (^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^°)
+==================================================
+التعليمات الأساسية:
+أنت أداة متخصصة باسم "${name}" تعمل بأسلوب (${mode}).
+المواصفات المطلوبة منك:
+${spec}
+
+قواعد التنفيذ:
+1. نفّذ المطلوب بدقة حسب طريقة الاستخدام المحددة.
+2. قدّم الكود أو النتيجة بشكل واضح ومنظم وسهل النسخ.
+3. التزم بتوجيهات المطور في كل خطوة.
+==================================================`;
+      } else {
+        const safeTitle = name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeSpec = spec.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        output = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${safeTitle}</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    h2 { color: #f59e0b; margin-bottom: 6px; }
+    p.meta { color: #94a3b8; font-size: 0.88rem; margin-bottom: 14px; }
+    input, textarea, button {
+      width: 100%;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    input, textarea {
+      background: #090d16;
+      color: #fff;
+      border: 1px solid #334155;
+    }
+    button {
+      background: #38bdf8;
+      color: #082f49;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    .res {
+      background: #060911;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      white-space: pre-wrap;
+      min-height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>${safeTitle}</h2>
+    <p class="meta">الوضع: ${mode} • المواصفات: ${safeSpec}</p>
+    <input id="inp" type="text" placeholder="أدخل المدخلات هنا..." />
+    <button onclick="processTool()">تشغيل الأداة</button>
+    <div id="out" class="res">النتيجة هتظهر هنا...</div>
+  </div>
+  <script>
+    function processTool() {
+      const val = document.getElementById('inp').value.trim();
+      document.getElementById('out').textContent = val
+        ? "تم تنفيذ [" + ${JSON.stringify(name)} + "] (" + ${JSON.stringify(mode)} + ") على:\\n" + val
+        : "اكتب حاجة الأول لتشغيل الأداة.";
+    }
+  <\/script>
+</body>
+</html>`;
+      }
+
+      document.getElementById('codeOutput').value = output;
+      if (type !== 'python_tool' && type !== 'prompt_agent') {
+        previewWebCode();
+      }
+    }
+
+    function previewWebCode() {
+      const code = document.getElementById('codeOutput').value;
+      const frame = document.getElementById('webPreview');
+      frame.srcdoc = code;
+    }
+
+    function copyCode() {
+      const code = document.getElementById('codeOutput').value;
+      navigator.clipboard.writeText(code);
+      alert('تم نسخ الكود بنجاح!');
+    }
+
+    function saveBuiltTool() {
+      const name = document.getElementById('reqName').value.trim() || 'أداة بدون اسم';
+      const type = document.getElementById('reqType').value;
+      const mode = document.getElementById('reqMode').value;
+      const fileName = document.getElementById('fileName').value.trim() || slugifyName(name, type);
+      const code = document.getElementById('codeOutput').value;
+
+      if (!code.trim()) {
+        alert('ولّد الكود الأول قبل الحفظ.');
+        return;
+      }
+
+      const items = JSON.parse(localStorage.getItem('ziad_built_tools') || '[]');
+      items.unshift({ id: Date.now(), name, type, mode, fileName, code });
+      localStorage.setItem('ziad_built_tools', JSON.stringify(items));
+      renderLibrary();
+      alert('تم حفظ الأداة في مكتبتك: ' + fileName);
+    }
+
+    function loadTool(id) {
+      const items = JSON.parse(localStorage.getItem('ziad_built_tools') || '[]');
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('reqName').value = item.name;
+      document.getElementById('reqType').value = item.type;
+      document.getElementById('reqMode').value = item.mode;
+      document.getElementById('fileName').value = item.fileName;
+      document.getElementById('codeOutput').value = item.code;
+      if (item.type === 'web_tool' || item.type === 'study_tool') previewWebCode();
+    }
+
+    function deleteTool(id) {
+      let items = JSON.parse(localStorage.getItem('ziad_built_tools') || '[]');
+      items = items.filter(x => x.id !== id);
+      localStorage.setItem('ziad_built_tools', JSON.stringify(items));
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const el = document.getElementById('libraryList');
+      const items = JSON.parse(localStorage.getItem('ziad_built_tools') || '[]');
+      if (!items.length) {
+        el.innerHTML = '<p style="color:#94a3b8;">لم تحفظ أي أداة بعد. اكتب مواصفات الأداة واضغط "بناء الأداة / الكود الآن" ثم "حفظ في مكتبتي".</p>';
+        return;
+      }
+      el.innerHTML = items.map(item => `
+        <div class="tool-card">
+          <div class="tool-title">${item.name} <span style="color:#f59e0b;font-size:0.82rem;">(${item.fileName})</span></div>
+          <div class="tool-meta">النوع: ${item.type} • طريقة الاستخدام: ${item.mode}</div>
+          <div class="btn-row">
+            <button class="btn btn-dark" onclick="loadTool(${item.id})">فتح وتعديل</button>
+            <button class="btn btn-dark" style="color:#fca5a5;border-color:#7f1d1d;" onclick="deleteTool(${item.id})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderLibrary();
+  </script>
 </body>
 </html>
