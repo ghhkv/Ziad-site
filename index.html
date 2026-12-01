@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝒁𝑰𝑨𝑫 • ULTRA AGENT OS</title>
+  <title>𝒁𝑰𝑨𝑫 • ULTRA AGENT & TOOLS OS</title>
   <style>
     :root {
       --bg: #050811;
-      --bg-accent: #0f172a;
-      --glass: rgba(15, 23, 42, 0.78);
-      --glass-2: rgba(9, 13, 24, 0.9);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(245, 158, 11, 0.45);
+      --glass: rgba(15, 23, 42, 0.82);
+      --glass-2: rgba(9, 13, 24, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
       --gold: #f59e0b;
@@ -19,7 +17,7 @@
       --cyan: #38bdf8;
       --green: #10b981;
       --purple: #a78bfa;
-      --red: #f87171;
+      --pink: #f472b6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,27 +25,23 @@
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12), transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(167, 139, 250, 0.10), transparent 45%),
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(167, 139, 250, 0.11), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 14px 12px 64px;
+      padding: 14px 12px 68px;
       line-height: 1.65;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
+    .container { max-width: 940px; margin: 0 auto; }
 
-    /* Header */
     .topbar {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(9, 13, 24, 0.95));
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.94), rgba(8, 12, 22, 0.96));
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       margin-bottom: 14px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
       position: relative;
@@ -59,7 +53,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), var(--purple), transparent);
     }
 
     .top-meta {
@@ -68,7 +62,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .team-badge {
@@ -104,21 +98,16 @@
     }
 
     h1 {
-      font-size: 1.75rem;
+      font-size: 1.68rem;
       font-weight: 900;
-      letter-spacing: 0.5px;
       background: linear-gradient(90deg, #ffffff, #fde68a, #bae6fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
 
-    /* Navigation Tabs */
+    /* Navigation */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -135,11 +124,11 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 11px 10px;
+      padding: 11px 8px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: 0.2s;
     }
 
     .nav-btn.active {
@@ -152,33 +141,32 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Cards & Controls */
     .card {
       background: var(--glass);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 18px 16px;
+      padding: 16px;
       margin-bottom: 14px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--gold-2);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Mode Selector Grid */
     .modes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     @media (max-width: 640px) {
@@ -197,19 +185,19 @@
 
     .mode-chip.selected {
       border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(56, 189, 248, 0.14);
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
     }
 
     .mode-chip strong {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #fff;
       margin-bottom: 2px;
     }
 
     .mode-chip span {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -227,18 +215,15 @@
       color: var(--text);
       border: 1px solid #293548;
       border-radius: 13px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-size: 0.92rem;
       margin-bottom: 12px;
       font-family: inherit;
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--cyan);
-    }
-
-    textarea { min-height: 110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    textarea { min-height: 105px; resize: vertical; }
 
     .grid-2 {
       display: grid;
@@ -267,9 +252,11 @@
       cursor: pointer;
     }
 
-    .preset-btn:hover {
+    .preset-btn.active-style {
+      background: rgba(245, 158, 11, 0.2);
       border-color: var(--gold);
-      color: #fff;
+      color: var(--gold-2);
+      font-weight: 700;
     }
 
     .btn-grid {
@@ -294,6 +281,7 @@
     .btn-cyan { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #041d2e; }
     .btn-green { background: linear-gradient(135deg, var(--green), #059669); color: #022c22; }
     .btn-purple { background: linear-gradient(135deg, var(--purple), #7c3aed); color: #fff; }
+    .btn-pink { background: linear-gradient(135deg, var(--pink), #db2777); color: #fff; }
     .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
 
     .status-line {
@@ -303,7 +291,6 @@
       min-height: 22px;
     }
 
-    /* Pipeline Steps */
     .pipeline {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -335,7 +322,7 @@
 
     .output-editor {
       width: 100%;
-      min-height: 260px;
+      min-height: 240px;
       background: #04070f;
       color: #e2e8f0;
       border: 1px solid #1e293b;
@@ -360,14 +347,31 @@
 
     iframe.preview-frame {
       width: 100%;
-      min-height: 320px;
+      min-height: 300px;
       background: #ffffff;
       border: 1px solid #334155;
       border-radius: 14px;
       margin-top: 12px;
     }
 
-    /* Vault Items */
+    .font-card {
+      background: var(--glass-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .font-sample {
+      font-size: 0.96rem;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
     .vault-item {
       background: var(--glass-2);
       border: 1px solid var(--border);
@@ -384,12 +388,7 @@
       margin-bottom: 6px;
     }
 
-    .vault-title {
-      color: var(--cyan);
-      font-weight: 800;
-      font-size: 0.94rem;
-    }
-
+    .vault-title { color: var(--cyan); font-weight: 800; font-size: 0.94rem; }
     .vault-tag {
       font-size: 0.74rem;
       background: rgba(245, 158, 11, 0.15);
@@ -397,7 +396,6 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
-
     .vault-preview {
       color: var(--muted);
       font-size: 0.82rem;
@@ -412,54 +410,63 @@
     <header class="topbar">
       <div class="top-meta">
         <span class="team-badge">^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^°</span>
-        <span class="status-pill"><span class="dot"></span><span id="activeEngineBadge">المحرك نشط</span></span>
+        <span class="status-pill"><span class="dot"></span><span id="activeEngineBadge">المحرك: POLLINATIONS</span></span>
       </div>
       <h1>𝒁𝑰𝑨𝑫 • ULTRA AGENT STUDIO</h1>
-      <p class="subtitle">منصة تنفيذ الأوامر وبناء الأدوات والأكواد متعددة المحركات والأوضاع</p>
+      <p class="subtitle">بوابة موحدة لجميع أنواع الذكاء الاصطناعي، وبناء الأدوات، واستوديو الزخرفة السريعة</p>
     </header>
 
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchView('workspace', this)">غرفة التنفيذ</button>
-      <button class="nav-btn" onclick="switchView('engines', this)">المحركات والـ API</button>
-      <button class="nav-btn" onclick="switchView('vault', this)">الأدوات المحفوظة</button>
-      <button class="nav-btn" onclick="switchView('toolbox', this)">أدوات فورية</button>
+      <button class="nav-btn" onclick="switchView('decoStudio', this)">الزخرفة السريعة</button>
+      <button class="nav-btn" onclick="switchView('toolbox', this)">أدوات ذكية</button>
+      <button class="nav-btn" onclick="switchView('engines', this)">المحركات والمكتبة</button>
     </nav>
 
     <!-- 1. غرفة التنفيذ الرئيسية -->
     <section id="workspace" class="view active">
       <div class="card">
-        <div class="card-title">
-          <span>1. اختر نوع الـ Agent وطريقة العمل</span>
-        </div>
+        <div class="card-title"><span>1. اختر وضع الـ Agent ونوع الذكاء الاصطناعي</span></div>
 
         <div class="modes-grid" id="modesGrid">
           <div class="mode-chip selected" data-mode="universal" onclick="selectMode(this)">
             <strong>وكيل شامل (Universal)</strong>
-            <span>ينفذ أي أمر في أي مجال بدقة</span>
+            <span>ينفذ أي أمر في أي مجال</span>
           </div>
           <div class="mode-chip" data-mode="web" onclick="selectMode(this)">
             <strong>باني تطبيقات ويب</strong>
-            <span>HTML + CSS + JS جاهز للمعاينة</span>
+            <span>HTML + CSS + JS مع معاينة</span>
           </div>
           <div class="mode-chip" data-mode="python" onclick="selectMode(this)">
             <strong>مبرمج Python وألعاب</strong>
-            <span>أكواد بايثون وألعاب نظيفة وكاملة</span>
+            <span>أكواد بايثون وألعاب كاملة</span>
           </div>
           <div class="mode-chip" data-mode="study" onclick="selectMode(this)">
             <strong>مساعد دراسي وتلخيص</strong>
-            <span>تلخيص دروس وشرح خطوة بخطوة</span>
+            <span>تلخيص دروس وشرح مبسط</span>
           </div>
           <div class="mode-chip" data-mode="creative" onclick="selectMode(this)">
-            <strong>كاتب ومصمم نصوص</strong>
-            <span>نصوص وزخارف وأفكار إبداعية</span>
+            <strong>كاتب ومزخرف نصوص</strong>
+            <span>شعر ورسائل وأفكار إبداعية</span>
           </div>
           <div class="mode-chip" data-mode="debugger" onclick="selectMode(this)">
             <strong>مصلّح ومطوّر أكواد</strong>
-            <span>فحص الأخطاء وتطوير أي كود</span>
+            <span>فحص الأخطاء وتطوير الكود</span>
           </div>
         </div>
 
         <div class="grid-2">
+          <div>
+            <label for="aiProfile">نوع الذكاء الاصطناعي (التوجيه التلقائي)</label>
+            <select id="aiProfile" onchange="applyAiProfile()">
+              <option value="auto">تلقائي ذكي (يختار الأنسب للطلب)</option>
+              <option value="coding">متخصص برمجة وأكواد (Coding AI)</option>
+              <option value="reasoning">تفكير عميق ومنطق (Reasoning AI)</option>
+              <option value="fast">سرعة فائقة ورد فوري (Fast AI)</option>
+              <option value="creative">إبداع وكتابة عربية (Creative AI)</option>
+              <option value="custom_model">تحديد اسم موديل يدوياً...</option>
+            </select>
+          </div>
           <div>
             <label for="toneSelect">أسلوب التنفيذ</label>
             <select id="toneSelect">
@@ -468,22 +475,23 @@
               <option value="منظم في خطوات وجداول ونقاط مركزة">منظم في خطوات ونقاط</option>
             </select>
           </div>
-          <div>
-            <label for="customRule">قاعدة إضافية من عندك (اختياري)</label>
-            <input id="customRule" type="text" placeholder="مثال: اجعل الواجهة متجاوبة مع الموبايل..." />
-          </div>
         </div>
 
-        <label>أوامر جاهزة سريعة:</label>
+        <div id="manualModelWrap" style="display:none;">
+          <label for="manualModelInput">اكتب اسم الموديل المطلوب (Model ID)</label>
+          <input id="manualModelInput" type="text" placeholder="مثال: openai أو mistral أو llama-3.3-70b-versatile" />
+        </div>
+
+        <label>أوامر سريعة جاهزة:</label>
         <div class="presets">
           <button class="preset-btn" onclick="applyPreset('web', 'ابني لي أداة ويب لتحويل الصور إلى ملصقات بحجم 512x512 مع قص دائري أو مربع وزر تحميل مباشر.')">صانع ملصقات واتساب</button>
-          <button class="preset-btn" onclick="applyPreset('python', 'اكتب لعبة بايثون نصية متكاملة فيها نظام صحة وهجوم وعلاج ومستويات وحفظ أعلى نتيجة.')">لعبة بايثون متكاملة</button>
-          <button class="preset-btn" onclick="applyPreset('web', 'ابني لي آلة حاسبة علمية حديثة بوضع ليلي وتاريخ للعمليات الحسابية.')">آلة حاسبة متطورة</button>
-          <button class="preset-btn" onclick="applyPreset('study', 'لخّص لي هذا الدرس في نقاط مركزة مع أسئلة تدريبية وإجاباتها.')">ملخص درس + أسئلة</button>
+          <button class="preset-btn" onclick="applyPreset('python', 'اكتب لعبة بايثون نصية متكاملة فيها نظام صحة وهجوم وعلاج ومستويات وحفظ أعلى نتيجة.')">لعبة بايثون كاملة</button>
+          <button class="preset-btn" onclick="applyPreset('web', 'ابني لي لوحة مهام ومذاكرة يومية بوضع ليلي وحفظ تلقائي.')">منظم مذاكرة ومهام</button>
+          <button class="preset-btn" onclick="applyPreset('creative', 'اكتب لي رسالة قصيرة راقية ومزخرفة بالعامية المصرية.')">رسالة مزخرفة</button>
         </div>
 
         <label for="commandInput">اكتب أمرك أو الأداة اللي عايز تبنيها دلوقتي</label>
-        <textarea id="commandInput" placeholder="اكتب أي حاجة تخطر على بالك... الـ Agent هيفهم طلبك وينفذه فوراً."></textarea>
+        <textarea id="commandInput" placeholder="اكتب أي أمر تطلبه... الـ Agent هيفهم نوعه وينفذه فوراً."></textarea>
 
         <div class="btn-grid">
           <button class="btn btn-gold" onclick="executeCommand(false)">تنفيذ الأمر الآن</button>
@@ -492,7 +500,6 @@
         <div id="execStatus" class="status-line"></div>
       </div>
 
-      <!-- مسار التنفيذ والمخرجات -->
       <div class="card">
         <div class="card-title">
           <span>2. مسار التنفيذ والنتيجة</span>
@@ -518,17 +525,72 @@
       </div>
     </section>
 
-    <!-- 2. إدارة المحركات -->
+    <!-- 2. استوديو الزخرفة السريعة -->
+    <section id="decoStudio" class="view">
+      <div class="card">
+        <div class="card-title"><span>استوديو الزخرفة السريعة (اختر الأنماط بنفسك)</span></div>
+
+        <label for="decoSource">اكتب النص أو الاسم اللي عايز تزخرفه</label>
+        <textarea id="decoSource" style="min-height:85px;" placeholder="اكتب اسمك، جملة، أو أبيات شعر هنا..." oninput="generateDecorations()"></textarea>
+
+        <label>اختر نوع الزخرفة:</label>
+        <div class="presets" id="decoStyles">
+          <button class="preset-btn active-style" data-style="stars" onclick="pickDecoStyle(this)">نجوم وهالات ✧･ﾟ</button>
+          <button class="preset-btn" data-style="royal" onclick="pickDecoStyle(this)">إطار ملكي ╔══╗</button>
+          <button class="preset-btn" data-style="gaming" onclick="pickDecoStyle(this)">ألقاب وجيمنج ꧁༒☬</button>
+          <button class="preset-btn" data-style="hearts" onclick="pickDecoStyle(this)">قلوب ولمسات ناعمة ♡</button>
+          <button class="preset-btn" data-style="team" onclick="pickDecoStyle(this)">توقيع 𝒁𝑰𝑨𝑫 &amp; Team</button>
+          <button class="preset-btn" data-style="tatweel" onclick="pickDecoStyle(this)">تطويل الحروف العربية ـ</button>
+          <button class="preset-btn" data-style="all" onclick="pickDecoStyle(this)">عرض كل الأنماط معاً</button>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-pink" onclick="generateDecorations()">توليد الزخرفة</button>
+          <button class="btn btn-cyan" onclick="copyDeco()">نسخ الزخرفة</button>
+        </div>
+
+        <textarea id="decoOutput" class="output-editor" style="min-height:170px; margin-top:12px;" placeholder="النص المزخرف هيظهر هنا..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>مولّد الخطوط الإنجليزية المزخرفة الفوري</span></div>
+        <label for="fancyEnInput">اكتب أي كلمة أو اسم بالإنجليزي</label>
+        <input id="fancyEnInput" type="text" placeholder="مثال: ZIAD أو GOLDENTEAM" oninput="renderFancyFonts()" />
+        <div id="fancyFontsList"></div>
+      </div>
+    </section>
+
+    <!-- 3. أدوات ذكية إضافية -->
+    <section id="toolbox" class="view">
+      <div class="card">
+        <div class="card-title"><span>مفكرة الأفكار والمهام السريعة (حفظ تلقائي)</span></div>
+        <label for="quickNoteInput">اكتب فكرة، كود سريع، أو مهامك اليومية</label>
+        <textarea id="quickNoteInput" style="min-height:140px;" placeholder="اكتب ملاحظاتك هنا وهتتحفظ تلقائياً على جهازك..." oninput="saveQuickNote()"></textarea>
+        <div class="status-line" id="noteStatus">يتم الحفظ تلقائياً.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>منظّف ومستخرج الكود من أي نص</span></div>
+        <label for="cleanCodeInput">الصق أي رد مختلط لاستخراج الكود الصافي منه</label>
+        <textarea id="cleanCodeInput" placeholder="الصق النص هنا..."></textarea>
+        <div class="btn-grid">
+          <button class="btn btn-cyan" onclick="runCodeCleaner()">تنظيف واستخراج الكود</button>
+          <button class="btn btn-dark" onclick="copyCleaned()">نسخ الكود النظيف</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. إدارة المحركات والمكتبة -->
     <section id="engines" class="view">
       <div class="card">
-        <div class="card-title"><span>إعدادات المحركات والـ API</span></div>
+        <div class="card-title"><span>بوابة المحركات الموحدة (API Gateway)</span></div>
 
-        <label for="engineSelect">اختر محرك الذكاء الاصطناعي</label>
+        <label for="engineSelect">اختر البوابة / المحرك</label>
         <select id="engineSelect" onchange="handleEngineSwitch()">
-          <option value="pollinations">Pollinations AI (مجاني ومباشر بدون مفتاح - موصى به)</option>
-          <option value="openrouter">OpenRouter API (يحتاج مفتاح نشط)</option>
-          <option value="groq">Groq API (سريع جداً - يحتاج مفتاح Groq)</option>
-          <option value="custom">محرك مخصص (OpenAI Compatible Endpoint)</option>
+          <option value="pollinations">Pollinations AI (مجاني ومباشر بدون مفتاح - شغال فوراً)</option>
+          <option value="openrouter">OpenRouter (بوابة مئات النماذج - يحتاج مفتاح نشط)</option>
+          <option value="groq">Groq (فائق السرعة - يحتاج مفتاح Groq)</option>
+          <option value="custom">بوابة مخصصة (Custom OpenAI Endpoint)</option>
         </select>
 
         <div id="customUrlWrap" style="display:none;">
@@ -538,57 +600,37 @@
 
         <div class="grid-2">
           <div>
-            <label for="modelInput">اسم النموذج (Model)</label>
+            <label for="modelInput">النموذج الافتراضي (Model)</label>
             <input id="modelInput" type="text" value="openai" />
           </div>
           <div>
-            <label for="keyInput">مفتاح API Key (اختياري لمحرك Pollinations)</label>
+            <label for="keyInput">مفتاح API Key (اختياري لـ Pollinations)</label>
             <input id="keyInput" type="password" placeholder="sk-..." />
           </div>
         </div>
 
         <div class="btn-grid">
-          <button class="btn btn-gold" onclick="saveEngineConfig()">حفظ إعدادات المحرك</button>
-          <button class="btn btn-cyan" onclick="testEngine()">اختبار الاتصال بالمحرك</button>
+          <button class="btn btn-gold" onclick="saveEngineConfig()">حفظ الإعدادات</button>
+          <button class="btn btn-cyan" onclick="testEngine()">اختبار الاتصال</button>
         </div>
         <div id="engineStatus" class="status-line"></div>
       </div>
-    </section>
 
-    <!-- 3. مكتبة الأدوات المحفوظة -->
-    <section id="vault" class="view">
       <div class="card">
-        <div class="card-title"><span>مكتبة الأدوات والأكواد المحفوظة</span></div>
+        <div class="card-title"><span>مكتبة الأدوات والنتائج المحفوظة</span></div>
         <div id="vaultList"></div>
-      </div>
-    </section>
-
-    <!-- 4. أدوات فورية بدون إنترنت -->
-    <section id="toolbox" class="view">
-      <div class="card">
-        <div class="card-title"><span>منسق النصوص والهوية البصرية</span></div>
-        <label for="decoInput">اكتب النص أو العنوان</label>
-        <input id="decoInput" type="text" placeholder="اكتب النص هنا..." />
-        <button class="btn btn-gold" onclick="runDecorator()">تنسيق وزخرفة</button>
-        <textarea id="decoResult" class="output-editor" style="min-height:110px; margin-top:10px;"></textarea>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>منظف ومستخرج الكود من النصوص</span></div>
-        <label for="cleanInput">الصق أي نص يحتوي على كود لاستخراجه نظيفاً</label>
-        <textarea id="cleanInput" placeholder="الصق الرد هنا..."></textarea>
-        <button class="btn btn-cyan" onclick="extractCleanCode()">استخراج الكود النظيف</button>
       </div>
     </section>
   </div>
 
   <script>
     let currentMode = 'universal';
+    let currentDecoStyle = 'stars';
     let conversation = [];
 
     const MODE_INSTRUCTIONS = {
       universal: 'أنت وكيل ذكاء اصطناعي شامل للمطور زياد. نفّذ أي أمر يطلبه المستخدم بدقة واحتراف في أي مجال.',
-      web: 'أنت مهندس واجهات وتطبيقات ويب. اكتب ملف HTML واحد متكامل يحتوي على HTML وCSS وJavaScript شغالين باحتراف وتصميم داكن متجاوب مع الموبايل. أخرج الكود كاملاً بدون اختصار.',
+      web: 'أنت مهندس تطبيقات ويب. اكتب ملف HTML واحد متكامل يحتوي على HTML وCSS وJavaScript شغالين باحتراف وتصميم داكن متجاوب مع الموبايل. أخرج الكود كاملاً بدون اختصار.',
       python: 'أنت مطور Python خبير. اكتب كود Python نظيف وكامل وقابل للتشغيل مباشرة بدون حذف أو اختصار.',
       study: 'أنت معلم ومساعد دراسي خبير. اشرح ولخّص المحتوى بأسلوب منظم وواضح مع أمثلة وأسئلة تطبيقية.',
       creative: 'أنت كاتب ومبدع محتوى. قدّم نصوصاً وأفكاراً وتنسيقات جذابة ومميزة حسب طلب المستخدم.',
@@ -600,13 +642,46 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
       btn.classList.add('active');
-      if (viewId === 'vault') renderVault();
+      if (viewId === 'engines') renderVault();
     }
 
     function selectMode(el) {
       document.querySelectorAll('.mode-chip').forEach(c => c.classList.remove('selected'));
       el.classList.add('selected');
       currentMode = el.dataset.mode;
+    }
+
+    function applyAiProfile() {
+      const prof = document.getElementById('aiProfile').value;
+      const eng = document.getElementById('engineSelect').value;
+      const manualWrap = document.getElementById('manualModelWrap');
+      const modelInput = document.getElementById('modelInput');
+
+      manualWrap.style.display = prof === 'custom_model' ? 'block' : 'none';
+      if (prof === 'custom_model') return;
+
+      if (eng === 'pollinations') {
+        const map = { auto: 'openai', coding: 'openai', reasoning: 'openai-reasoning', fast: 'openai-fast', creative: 'mistral' };
+        modelInput.value = map[prof] || 'openai';
+      } else if (eng === 'openrouter') {
+        const map = {
+          auto: 'openrouter/auto',
+          coding: 'qwen/qwen-2.5-coder-32b-instruct:free',
+          reasoning: 'deepseek/deepseek-r1:free',
+          fast: 'google/gemini-2.0-flash-exp:free',
+          creative: 'openrouter/free'
+        };
+        modelInput.value = map[prof] || 'openrouter/free';
+      } else if (eng === 'groq') {
+        const map = {
+          auto: 'llama-3.3-70b-versatile',
+          coding: 'llama-3.3-70b-versatile',
+          reasoning: 'deepseek-r1-distill-llama-70b',
+          fast: 'llama-3.1-8b-instant',
+          creative: 'llama-3.3-70b-versatile'
+        };
+        modelInput.value = map[prof] || 'llama-3.3-70b-versatile';
+      }
     }
 
     function applyPreset(mode, text) {
@@ -617,14 +692,8 @@
 
     function handleEngineSwitch() {
       const eng = document.getElementById('engineSelect').value;
-      const modelEl = document.getElementById('modelInput');
-      const customWrap = document.getElementById('customUrlWrap');
-
-      customWrap.style.display = eng === 'custom' ? 'block' : 'none';
-
-      if (eng === 'pollinations') modelEl.value = 'openai';
-      else if (eng === 'openrouter') modelEl.value = 'openrouter/free';
-      else if (eng === 'groq') modelEl.value = 'llama-3.3-70b-versatile';
+      document.getElementById('customUrlWrap').style.display = eng === 'custom' ? 'block' : 'none';
+      applyAiProfile();
     }
 
     function saveEngineConfig() {
@@ -636,15 +705,12 @@
       };
       localStorage.setItem('ziad_ultra_engine', JSON.stringify(cfg));
       document.getElementById('activeEngineBadge').textContent = 'المحرك: ' + cfg.engine.toUpperCase();
-      document.getElementById('engineStatus').textContent = 'تم حفظ إعدادات المحرك بنجاح.';
+      document.getElementById('engineStatus').textContent = 'تم حفظ إعدادات البوابة بنجاح.';
     }
 
     function loadEngineConfig() {
       const raw = localStorage.getItem('ziad_ultra_engine');
-      if (!raw) {
-        document.getElementById('activeEngineBadge').textContent = 'المحرك: POLLINATIONS';
-        return;
-      }
+      if (!raw) return;
       try {
         const cfg = JSON.parse(raw);
         if (cfg.engine) document.getElementById('engineSelect').value = cfg.engine;
@@ -657,20 +723,11 @@
     }
 
     function setPipeline(stage) {
-      const s1 = document.getElementById('step1');
-      const s2 = document.getElementById('step2');
-      const s3 = document.getElementById('step3');
+      const [s1, s2, s3] = ['step1', 'step2', 'step3'].map(id => document.getElementById(id));
       [s1, s2, s3].forEach(s => s.className = 'step-pill');
-      if (stage === 1) {
-        s1.classList.add('working');
-      } else if (stage === 2) {
-        s1.classList.add('done');
-        s2.classList.add('working');
-      } else if (stage === 3) {
-        s1.classList.add('done');
-        s2.classList.add('done');
-        s3.classList.add('done');
-      }
+      if (stage === 1) s1.classList.add('working');
+      else if (stage === 2) { s1.classList.add('done'); s2.classList.add('working'); }
+      else if (stage === 3) { s1.classList.add('done'); s2.classList.add('done'); s3.classList.add('done'); }
     }
 
     function stripFences(txt) {
@@ -681,7 +738,11 @@
 
     async function dispatchAI(messages) {
       const engine = document.getElementById('engineSelect').value;
-      const model = document.getElementById('modelInput').value.trim() || 'openai';
+      const prof = document.getElementById('aiProfile').value;
+      const manualModel = document.getElementById('manualModelInput').value.trim();
+      const model = (prof === 'custom_model' && manualModel)
+        ? manualModel
+        : (document.getElementById('modelInput').value.trim() || 'openai');
       const key = document.getElementById('keyInput').value.trim();
 
       if (engine === 'pollinations') {
@@ -699,7 +760,7 @@
       if (engine === 'groq') url = 'https://api.groq.com/openai/v1/chat/completions';
       if (engine === 'custom') url = document.getElementById('customEndpoint').value.trim();
 
-      if (!key) throw new Error('هذا المحرك يحتاج مفتاح API Key في تبويب "المحركات والـ API".');
+      if (!key) throw new Error('أدخل مفتاح API Key في تبويب "المحركات والمكتبة".');
 
       const headers = {
         'Content-Type': 'application/json',
@@ -723,7 +784,6 @@
     async function executeCommand(isRefine) {
       const cmd = document.getElementById('commandInput').value.trim();
       const tone = document.getElementById('toneSelect').value;
-      const rule = document.getElementById('customRule').value.trim();
       const statusEl = document.getElementById('execStatus');
 
       if (!cmd) {
@@ -732,12 +792,11 @@
       }
 
       setPipeline(1);
-      statusEl.textContent = 'جاري تحليل الأمر وتجهيز التنفيذ...';
+      statusEl.textContent = 'جاري تحليل الأمر وتوجيه الذكاء الاصطناعي...';
 
       const sysPrompt =
         `${MODE_INSTRUCTIONS[currentMode]} ` +
         `أسلوب التنفيذ المطلوب: ${tone}. ` +
-        (rule ? `تعليمات إضافية من المطور: ${rule}. ` : '') +
         `إذا طُلب منك كود، أخرج الكود كاملاً وعملياً دون أي اختصار.`;
 
       if (!isRefine || !conversation.length) {
@@ -751,7 +810,7 @@
 
       try {
         setPipeline(2);
-        statusEl.textContent = 'الـ Agent يبني النتيجة الآن...';
+        statusEl.textContent = 'جاري بناء النتيجة الآن...';
         const reply = await dispatchAI(conversation);
         conversation.push({ role: 'assistant', content: reply });
 
@@ -808,15 +867,9 @@
       const title = document.getElementById('commandInput').value.trim().slice(0, 45) || 'أداة محفوظة';
       if (!content) return;
       const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
-      items.unshift({
-        id: Date.now(),
-        title,
-        mode: currentMode,
-        content,
-        date: new Date().toLocaleDateString('ar-EG')
-      });
+      items.unshift({ id: Date.now(), title, mode: currentMode, content, date: new Date().toLocaleDateString('ar-EG') });
       localStorage.setItem('ziad_ultra_vault', JSON.stringify(items));
-      document.getElementById('execStatus').textContent = 'تم حفظ الأداة في مكتبتك.';
+      document.getElementById('execStatus').textContent = 'تم الحفظ في المكتبة.';
     }
 
     function renderVault() {
@@ -868,24 +921,100 @@
       }
     }
 
-    function runDecorator() {
-      const txt = document.getElementById('decoInput').value.trim() || '𝒁𝑰𝑨𝑫';
-      document.getElementById('decoResult').value =
-`✧･ﾟ: ✧･ﾟ: ${txt} :･ﾟ✧:･ﾟ✧
-
-╔══════════════════════╗
-   ${txt}
-╚══════════════════════╝
-
-— 𝒁𝑰𝑨𝑫 | ^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^° —`;
+    /* استوديو الزخرفة السريعة */
+    function pickDecoStyle(btn) {
+      document.querySelectorAll('#decoStyles .preset-btn').forEach(b => b.classList.remove('active-style'));
+      btn.classList.add('active-style');
+      currentDecoStyle = btn.dataset.style;
+      generateDecorations();
     }
 
-    function extractCleanCode() {
-      const raw = document.getElementById('cleanInput').value;
-      document.getElementById('cleanInput').value = stripFences(raw);
+    function tatweelArabic(text) {
+      return text.replace(/([بتثجحخسشصضطظعغفقكلمنهي])(?=[ابتثجحخدذرزسشصضطظعغفقكلمنهوي])/g, '$1ـ');
+    }
+
+    function formatByStyle(text, style) {
+      switch (style) {
+        case 'stars':
+          return `✧･ﾟ: ✧･ﾟ: ${text} :･ﾟ✧:･ﾟ✧`;
+        case 'royal':
+          return `╔══════════════════════╗\n   ${text}\n╚══════════════════════╝`;
+        case 'gaming':
+          return `꧁༒☬ ${text} ☬༒꧂`;
+        case 'hearts':
+          return `♡ ⑅ ⁺ ˖˚ ${text} ˚˖ ⁺ ⑅ ♡`;
+        case 'team':
+          return `✧･ﾟ: ${text} :･ﾟ✧\n— 𝒁𝑰𝑨𝑫 | ^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^° —`;
+        case 'tatweel':
+          return tatweelArabic(text);
+        default:
+          return text;
+      }
+    }
+
+    function generateDecorations() {
+      const raw = document.getElementById('decoSource').value.trim() || '𝒁𝑰𝑨𝑫';
+      const out = document.getElementById('decoOutput');
+      if (currentDecoStyle === 'all') {
+        const styles = ['stars', 'royal', 'gaming', 'hearts', 'team', 'tatweel'];
+        out.value = styles.map(s => formatByStyle(raw, s)).join('\n\n────────────────────\n\n');
+      } else {
+        out.value = formatByStyle(raw, currentDecoStyle);
+      }
+    }
+
+    function copyDeco() {
+      navigator.clipboard.writeText(document.getElementById('decoOutput').value);
+      alert('تم نسخ الزخرفة!');
+    }
+
+    /* محول الخطوط الإنجليزية */
+    function mapEnFont(str, upperStart, lowerStart) {
+      return Array.from(str).map(ch => {
+        const code = ch.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(upperStart + (code - 65));
+        if (code >= 97 && code <= 122) return String.fromCodePoint(lowerStart + (code - 97));
+        return ch;
+      }).join('');
+    }
+
+    function renderFancyFonts() {
+      const txt = document.getElementById('fancyEnInput').value.trim() || 'ZIAD';
+      const styles = [
+        { name: 'Bold Italic', val: mapEnFont(txt, 0x1D468, 0x1D482) },
+        { name: 'Gothic / Fraktur', val: mapEnFont(txt, 0x1D504, 0x1D51E) },
+        { name: 'Script', val: mapEnFont(txt, 0x1D4D0, 0x1D4EA) },
+        { name: 'Double-Struck', val: mapEnFont(txt, 0x1D538, 0x1D552) },
+        { name: 'Squared', val: Array.from(txt.toUpperCase()).map(c => (c >= 'A' && c <= 'Z') ? String.fromCodePoint(0x1F130 + c.charCodeAt(0) - 65) : c).join('') }
+      ];
+      document.getElementById('fancyFontsList').innerHTML = styles.map(s => `
+        <div class="font-card">
+          <div class="font-sample">${s.val}</div>
+          <button class="preset-btn" onclick="navigator.clipboard.writeText('${s.val.replace(/'/g, "\\'")}')">نسخ</button>
+        </div>
+      `).join('');
+    }
+
+    /* المفكرة ومنظف الكود */
+    function saveQuickNote() {
+      localStorage.setItem('ziad_quick_note', document.getElementById('quickNoteInput').value);
+      document.getElementById('noteStatus').textContent = 'تم الحفظ تلقائياً على جهازك.';
+    }
+
+    function runCodeCleaner() {
+      const raw = document.getElementById('cleanCodeInput').value;
+      document.getElementById('cleanCodeInput').value = stripFences(raw);
+    }
+
+    function copyCleaned() {
+      navigator.clipboard.writeText(document.getElementById('cleanCodeInput').value);
+      alert('تم نسخ الكود النظيف!');
     }
 
     loadEngineConfig();
+    document.getElementById('quickNoteInput').value = localStorage.getItem('ziad_quick_note') || '';
+    generateDecorations();
+    renderFancyFonts();
   </script>
 </body>
 </html>
