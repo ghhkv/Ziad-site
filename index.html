@@ -3,74 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝒁𝑰𝑨𝑫 • AI Agent Studio</title>
+  <title>𝒁𝑰𝑨𝑫 • ULTRA AGENT OS</title>
   <style>
     :root {
-      --bg: #060913;
-      --card: #0f1626;
-      --card2: #090e1a;
-      --border: #1e293b;
+      --bg: #050811;
+      --bg-accent: #0f172a;
+      --glass: rgba(15, 23, 42, 0.78);
+      --glass-2: rgba(9, 13, 24, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(245, 158, 11, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
       --gold: #f59e0b;
+      --gold-2: #fbbf24;
       --cyan: #38bdf8;
       --green: #10b981;
+      --purple: #a78bfa;
+      --red: #f87171;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #15223e 0%, var(--bg) 58%);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(167, 139, 250, 0.10), transparent 45%),
+        var(--bg);
       color: var(--text);
-      padding: 14px 12px 54px;
+      min-height: 100vh;
+      padding: 14px 12px 64px;
       line-height: 1.65;
     }
 
-    .wrap { max-width: 860px; margin: 0 auto; }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
 
-    .top {
-      background: linear-gradient(145deg, #111827, #080d18);
+    /* Header */
+    .topbar {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(9, 13, 24, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .team-badge {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-2);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ffffff, #fde68a, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 580px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .nav-btn {
+      background: var(--glass);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #090d16;
+      border-color: var(--gold-2);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px 16px;
-      text-align: center;
       margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .tag {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--gold);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      direction: ltr;
-      margin-bottom: 6px;
-    }
-
-    h1 { font-size: 1.7rem; color: #fff; }
-    .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .card h2 {
+    .card-title {
       font-size: 1.05rem;
-      color: var(--gold);
+      font-weight: 800;
+      color: var(--gold-2);
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Mode Selector Grid */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .modes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mode-chip {
+      background: var(--glass-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: right;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-chip.selected {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+
+    .mode-chip strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .mode-chip span {
+      font-size: 0.75rem;
+      color: var(--muted);
     }
 
     label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #e2e8f0;
       margin-bottom: 6px;
@@ -78,29 +223,56 @@
 
     input, select, textarea {
       width: 100%;
-      background: var(--card2);
+      background: var(--glass-2);
       color: var(--text);
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border: 1px solid #293548;
+      border-radius: 13px;
+      padding: 11px 12px;
       font-size: 0.92rem;
       margin-bottom: 12px;
       font-family: inherit;
+      outline: none;
     }
 
-    textarea { min-height: 105px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
 
-    .grid2 {
+    textarea { min-height: 110px; resize: vertical; }
+
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    @media (max-width: 620px) {
-      .grid2 { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .btns {
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      background: #172033;
+      color: #cbd5e1;
+      border: 1px solid #2c3b57;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -109,317 +281,611 @@
     .btn {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 13px;
+      padding: 12px 14px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: transform 0.12s ease;
     }
 
-    .btn-gold { background: var(--gold); color: #111827; }
-    .btn-cyan { background: var(--cyan); color: #082f49; }
-    .btn-green { background: var(--green); color: #052e16; }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #ea580c); color: #fff; }
+    .btn-cyan { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #041d2e; }
+    .btn-green { background: linear-gradient(135deg, var(--green), #059669); color: #022c22; }
+    .btn-purple { background: linear-gradient(135deg, var(--purple), #7c3aed); color: #fff; }
     .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
 
-    .status {
+    .status-line {
       margin-top: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--cyan);
       min-height: 22px;
     }
 
-    .code-area {
+    /* Pipeline Steps */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-pill {
+      background: var(--glass-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .step-pill.done {
+      border-color: var(--green);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .step-pill.working {
+      border-color: var(--gold);
+      color: var(--gold-2);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .output-editor {
       width: 100%;
       min-height: 260px;
-      background: #050811;
+      background: #04070f;
       color: #e2e8f0;
       border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 13px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      direction: ltr;
-      text-align: left;
-      white-space: pre;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
       overflow: auto;
     }
 
-    iframe {
-      width: 100%;
-      min-height: 300px;
-      background: #fff;
-      border: 1px solid #334155;
-      border-radius: 12px;
+    .toolbar-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin-top: 10px;
     }
 
-    .log-box {
-      background: #050811;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-      white-space: pre-wrap;
+    @media (max-width: 640px) {
+      .toolbar-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    iframe.preview-frame {
+      width: 100%;
+      min-height: 320px;
+      background: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    /* Vault Items */
+    .vault-item {
+      background: var(--glass-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .vault-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .vault-title {
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .vault-tag {
+      font-size: 0.74rem;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold-2);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .vault-preview {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+      max-height: 54px;
+      overflow: hidden;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <div class="tag">^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^° • AGENT MODE</div>
-      <h1>𝒁𝑰𝑨𝑫 • وكيل بناء الأدوات والأكواد</h1>
-      <p class="sub">يستقبل أمرك، يخطط، ويكتب كود الأداة أو البرنامج ويختبره</p>
+  <div class="container">
+    <header class="topbar">
+      <div class="top-meta">
+        <span class="team-badge">^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^°</span>
+        <span class="status-pill"><span class="dot"></span><span id="activeEngineBadge">المحرك نشط</span></span>
+      </div>
+      <h1>𝒁𝑰𝑨𝑫 • ULTRA AGENT STUDIO</h1>
+      <p class="subtitle">منصة تنفيذ الأوامر وبناء الأدوات والأكواد متعددة المحركات والأوضاع</p>
     </header>
 
-    <section class="card">
-      <h2>1. إعدادات محرك الـ Agent (مضبوطة وجاهزة)</h2>
-      <div class="grid2">
-        <div>
-          <label for="provider">مزود الذكاء الاصطناعي</label>
-          <select id="provider" onchange="onProviderChange()">
-            <option value="openrouter" selected>OpenRouter</option>
-            <option value="groq">Groq</option>
-          </select>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchView('workspace', this)">غرفة التنفيذ</button>
+      <button class="nav-btn" onclick="switchView('engines', this)">المحركات والـ API</button>
+      <button class="nav-btn" onclick="switchView('vault', this)">الأدوات المحفوظة</button>
+      <button class="nav-btn" onclick="switchView('toolbox', this)">أدوات فورية</button>
+    </nav>
+
+    <!-- 1. غرفة التنفيذ الرئيسية -->
+    <section id="workspace" class="view active">
+      <div class="card">
+        <div class="card-title">
+          <span>1. اختر نوع الـ Agent وطريقة العمل</span>
         </div>
-        <div>
-          <label for="modelName">اسم النموذج (Model)</label>
-          <input id="modelName" type="text" value="openrouter/free" />
+
+        <div class="modes-grid" id="modesGrid">
+          <div class="mode-chip selected" data-mode="universal" onclick="selectMode(this)">
+            <strong>وكيل شامل (Universal)</strong>
+            <span>ينفذ أي أمر في أي مجال بدقة</span>
+          </div>
+          <div class="mode-chip" data-mode="web" onclick="selectMode(this)">
+            <strong>باني تطبيقات ويب</strong>
+            <span>HTML + CSS + JS جاهز للمعاينة</span>
+          </div>
+          <div class="mode-chip" data-mode="python" onclick="selectMode(this)">
+            <strong>مبرمج Python وألعاب</strong>
+            <span>أكواد بايثون وألعاب نظيفة وكاملة</span>
+          </div>
+          <div class="mode-chip" data-mode="study" onclick="selectMode(this)">
+            <strong>مساعد دراسي وتلخيص</strong>
+            <span>تلخيص دروس وشرح خطوة بخطوة</span>
+          </div>
+          <div class="mode-chip" data-mode="creative" onclick="selectMode(this)">
+            <strong>كاتب ومصمم نصوص</strong>
+            <span>نصوص وزخارف وأفكار إبداعية</span>
+          </div>
+          <div class="mode-chip" data-mode="debugger" onclick="selectMode(this)">
+            <strong>مصلّح ومطوّر أكواد</strong>
+            <span>فحص الأخطاء وتطوير أي كود</span>
+          </div>
         </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="toneSelect">أسلوب التنفيذ</label>
+            <select id="toneSelect">
+              <option value="تنفيذ احترافي كامل ومباشر بدون اختصار">احترافي كامل بدون اختصار</option>
+              <option value="شرح مبسط بالعامية المصرية مع أمثلة واضحة">مصري مبسط مع أمثلة</option>
+              <option value="منظم في خطوات وجداول ونقاط مركزة">منظم في خطوات ونقاط</option>
+            </select>
+          </div>
+          <div>
+            <label for="customRule">قاعدة إضافية من عندك (اختياري)</label>
+            <input id="customRule" type="text" placeholder="مثال: اجعل الواجهة متجاوبة مع الموبايل..." />
+          </div>
+        </div>
+
+        <label>أوامر جاهزة سريعة:</label>
+        <div class="presets">
+          <button class="preset-btn" onclick="applyPreset('web', 'ابني لي أداة ويب لتحويل الصور إلى ملصقات بحجم 512x512 مع قص دائري أو مربع وزر تحميل مباشر.')">صانع ملصقات واتساب</button>
+          <button class="preset-btn" onclick="applyPreset('python', 'اكتب لعبة بايثون نصية متكاملة فيها نظام صحة وهجوم وعلاج ومستويات وحفظ أعلى نتيجة.')">لعبة بايثون متكاملة</button>
+          <button class="preset-btn" onclick="applyPreset('web', 'ابني لي آلة حاسبة علمية حديثة بوضع ليلي وتاريخ للعمليات الحسابية.')">آلة حاسبة متطورة</button>
+          <button class="preset-btn" onclick="applyPreset('study', 'لخّص لي هذا الدرس في نقاط مركزة مع أسئلة تدريبية وإجاباتها.')">ملخص درس + أسئلة</button>
+        </div>
+
+        <label for="commandInput">اكتب أمرك أو الأداة اللي عايز تبنيها دلوقتي</label>
+        <textarea id="commandInput" placeholder="اكتب أي حاجة تخطر على بالك... الـ Agent هيفهم طلبك وينفذه فوراً."></textarea>
+
+        <div class="btn-grid">
+          <button class="btn btn-gold" onclick="executeCommand(false)">تنفيذ الأمر الآن</button>
+          <button class="btn btn-green" onclick="executeCommand(true)">تطوير / تعديل الناتج الحالي</button>
+        </div>
+        <div id="execStatus" class="status-line"></div>
       </div>
 
-      <label for="apiKey">مفتاح الـ API Key</label>
-      <input id="apiKey" type="password" value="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" />
+      <!-- مسار التنفيذ والمخرجات -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. مسار التنفيذ والنتيجة</span>
+          <button class="preset-btn" onclick="resetSession()">جلسة جديدة</button>
+        </div>
 
-      <button class="btn btn-dark" onclick="saveSettings()">حفظ إعدادات الـ Agent على جهازي</button>
-      <div id="settingsMsg" class="status">المفتاح مدمج وجاهز للتشغيل فوراً.</div>
+        <div class="pipeline">
+          <div id="step1" class="step-pill">1. تحليل الأمر</div>
+          <div id="step2" class="step-pill">2. بناء التنفيذ</div>
+          <div id="step3" class="step-pill">3. جاهز للتشغيل</div>
+        </div>
+
+        <textarea id="outputBox" class="output-editor" spellcheck="false" placeholder="النتيجة أو الكود الكامل هيظهر هنا..."></textarea>
+
+        <div class="toolbar-4">
+          <button class="btn btn-cyan" onclick="copyResult()">نسخ</button>
+          <button class="btn btn-dark" onclick="previewCode()">معاينة حية</button>
+          <button class="btn btn-purple" onclick="downloadResult()">تنزيل كملف</button>
+          <button class="btn btn-green" onclick="saveToVault()">حفظ بالمكتبة</button>
+        </div>
+
+        <iframe id="liveFrame" class="preview-frame" title="معاينة حية للأداة"></iframe>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>2. أمرك للـ Agent (حدد النوع وطريقة الاستخدام والمطلوب)</h2>
+    <!-- 2. إدارة المحركات -->
+    <section id="engines" class="view">
+      <div class="card">
+        <div class="card-title"><span>إعدادات المحركات والـ API</span></div>
 
-      <div class="grid2">
-        <div>
-          <label for="agentRole">نوع الأداة / دور الـ Agent</label>
-          <select id="agentRole">
-            <option value="أداة ويب متكاملة في ملف HTML واحد (HTML + CSS + JS شغال فوراً)">أداة ويب متكاملة (HTML/CSS/JS)</option>
-            <option value="برنامج أو لعبة أو أداة بلغة Python كاملة ونظيفة">برنامج أو أداة Python</option>
-            <option value="معمارية مشروع أو نظام Agent متكامل">تصميم نظام / Agent</option>
-            <option value="إصلاح وتطوير كود موجود">تعديل وتطوير كود</option>
-          </select>
+        <label for="engineSelect">اختر محرك الذكاء الاصطناعي</label>
+        <select id="engineSelect" onchange="handleEngineSwitch()">
+          <option value="pollinations">Pollinations AI (مجاني ومباشر بدون مفتاح - موصى به)</option>
+          <option value="openrouter">OpenRouter API (يحتاج مفتاح نشط)</option>
+          <option value="groq">Groq API (سريع جداً - يحتاج مفتاح Groq)</option>
+          <option value="custom">محرك مخصص (OpenAI Compatible Endpoint)</option>
+        </select>
+
+        <div id="customUrlWrap" style="display:none;">
+          <label for="customEndpoint">رابط الـ API Endpoint</label>
+          <input id="customEndpoint" type="text" placeholder="https://api.example.com/v1/chat/completions" />
         </div>
 
-        <div>
-          <label for="agentStyle">طريقة الاستخدام والأسلوب</label>
-          <select id="agentStyle">
-            <option value="كود كامل جاهز للتشغيل فوراً بدون اختصار">كود كامل جاهز بدون اختصار</option>
-            <option value="كود احترافي منظم مع تعليقات واضحة وشرح مختصر">احترافي مع تعليقات وشرح</option>
-            <option value="واجهة عصرية متجاوبة مع الموبايل وسهلة الاستخدام">متجاوب مع الموبايل بواجهة قوية</option>
-          </select>
+        <div class="grid-2">
+          <div>
+            <label for="modelInput">اسم النموذج (Model)</label>
+            <input id="modelInput" type="text" value="openai" />
+          </div>
+          <div>
+            <label for="keyInput">مفتاح API Key (اختياري لمحرك Pollinations)</label>
+            <input id="keyInput" type="password" placeholder="sk-..." />
+          </div>
         </div>
-      </div>
 
-      <label for="promptInput">اكتب الأمر أو الأداة اللي عايز الـ Agent يبنيها</label>
-      <textarea id="promptInput" placeholder="اكتب الأداة أو الكود اللي إنت عايزه يشتغل دلوقتي..."></textarea>
-
-      <div class="btns">
-        <button class="btn btn-gold" onclick="runAgent()">تشغيل الـ Agent وبناء الكود</button>
-        <button class="btn btn-green" onclick="refineAgent()">تطوير / تعديل الكود الحالي</button>
+        <div class="btn-grid">
+          <button class="btn btn-gold" onclick="saveEngineConfig()">حفظ إعدادات المحرك</button>
+          <button class="btn btn-cyan" onclick="testEngine()">اختبار الاتصال بالمحرك</button>
+        </div>
+        <div id="engineStatus" class="status-line"></div>
       </div>
-      <div id="agentStatus" class="status"></div>
     </section>
 
-    <section class="card">
-      <h2>3. مسار عمل الـ Agent والكود الناتج</h2>
-      <div id="agentLog" class="log-box">في انتظار أمرك...</div>
+    <!-- 3. مكتبة الأدوات المحفوظة -->
+    <section id="vault" class="view">
+      <div class="card">
+        <div class="card-title"><span>مكتبة الأدوات والأكواد المحفوظة</span></div>
+        <div id="vaultList"></div>
+      </div>
+    </section>
 
-      <textarea id="outCode" class="code-area" spellcheck="false" placeholder="الكود اللي هيبنيه الـ Agent هيظهر هنا..."></textarea>
-
-      <div class="btns" style="margin-top:10px;">
-        <button class="btn btn-cyan" onclick="copyOut()">نسخ الكود</button>
-        <button class="btn btn-dark" onclick="runPreview()">تشغيل ومعاينة الكود (HTML)</button>
+    <!-- 4. أدوات فورية بدون إنترنت -->
+    <section id="toolbox" class="view">
+      <div class="card">
+        <div class="card-title"><span>منسق النصوص والهوية البصرية</span></div>
+        <label for="decoInput">اكتب النص أو العنوان</label>
+        <input id="decoInput" type="text" placeholder="اكتب النص هنا..." />
+        <button class="btn btn-gold" onclick="runDecorator()">تنسيق وزخرفة</button>
+        <textarea id="decoResult" class="output-editor" style="min-height:110px; margin-top:10px;"></textarea>
       </div>
 
-      <iframe id="previewFrame" title="معاينة مباشرة"></iframe>
+      <div class="card">
+        <div class="card-title"><span>منظف ومستخرج الكود من النصوص</span></div>
+        <label for="cleanInput">الصق أي نص يحتوي على كود لاستخراجه نظيفاً</label>
+        <textarea id="cleanInput" placeholder="الصق الرد هنا..."></textarea>
+        <button class="btn btn-cyan" onclick="extractCleanCode()">استخراج الكود النظيف</button>
+      </div>
     </section>
   </div>
 
   <script>
-    const DEFAULT_KEY = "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";
+    let currentMode = 'universal';
+    let conversation = [];
 
-    function onProviderChange() {
-      const p = document.getElementById('provider').value;
-      const m = document.getElementById('modelName');
-      m.value = p === 'groq' ? 'llama-3.3-70b-versatile' : 'openrouter/free';
+    const MODE_INSTRUCTIONS = {
+      universal: 'أنت وكيل ذكاء اصطناعي شامل للمطور زياد. نفّذ أي أمر يطلبه المستخدم بدقة واحتراف في أي مجال.',
+      web: 'أنت مهندس واجهات وتطبيقات ويب. اكتب ملف HTML واحد متكامل يحتوي على HTML وCSS وJavaScript شغالين باحتراف وتصميم داكن متجاوب مع الموبايل. أخرج الكود كاملاً بدون اختصار.',
+      python: 'أنت مطور Python خبير. اكتب كود Python نظيف وكامل وقابل للتشغيل مباشرة بدون حذف أو اختصار.',
+      study: 'أنت معلم ومساعد دراسي خبير. اشرح ولخّص المحتوى بأسلوب منظم وواضح مع أمثلة وأسئلة تطبيقية.',
+      creative: 'أنت كاتب ومبدع محتوى. قدّم نصوصاً وأفكاراً وتنسيقات جذابة ومميزة حسب طلب المستخدم.',
+      debugger: 'أنت خبير مراجعة وإصلاح أكواد. اكتشف الأخطاء، أصلحها، وقدّم النسخة الكاملة المحسّنة.'
+    };
+
+    function switchView(viewId, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      btn.classList.add('active');
+      if (viewId === 'vault') renderVault();
     }
 
-    function saveSettings() {
-      const data = {
-        provider: document.getElementById('provider').value,
-        model: document.getElementById('modelName').value.trim(),
-        apiKey: document.getElementById('apiKey').value.trim() || DEFAULT_KEY
+    function selectMode(el) {
+      document.querySelectorAll('.mode-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      currentMode = el.dataset.mode;
+    }
+
+    function applyPreset(mode, text) {
+      const chip = document.querySelector(`.mode-chip[data-mode="${mode}"]`);
+      if (chip) selectMode(chip);
+      document.getElementById('commandInput').value = text;
+    }
+
+    function handleEngineSwitch() {
+      const eng = document.getElementById('engineSelect').value;
+      const modelEl = document.getElementById('modelInput');
+      const customWrap = document.getElementById('customUrlWrap');
+
+      customWrap.style.display = eng === 'custom' ? 'block' : 'none';
+
+      if (eng === 'pollinations') modelEl.value = 'openai';
+      else if (eng === 'openrouter') modelEl.value = 'openrouter/free';
+      else if (eng === 'groq') modelEl.value = 'llama-3.3-70b-versatile';
+    }
+
+    function saveEngineConfig() {
+      const cfg = {
+        engine: document.getElementById('engineSelect').value,
+        model: document.getElementById('modelInput').value.trim(),
+        key: document.getElementById('keyInput').value.trim(),
+        customUrl: document.getElementById('customEndpoint').value.trim()
       };
-      localStorage.setItem('ziad_agent_cfg', JSON.stringify(data));
-      document.getElementById('settingsMsg').textContent = 'تم حفظ الإعدادات بنجاح.';
+      localStorage.setItem('ziad_ultra_engine', JSON.stringify(cfg));
+      document.getElementById('activeEngineBadge').textContent = 'المحرك: ' + cfg.engine.toUpperCase();
+      document.getElementById('engineStatus').textContent = 'تم حفظ إعدادات المحرك بنجاح.';
     }
 
-    function loadSettings() {
-      const raw = localStorage.getItem('ziad_agent_cfg');
-      if (raw) {
-        try {
-          const d = JSON.parse(raw);
-          if (d.provider) document.getElementById('provider').value = d.provider;
-          if (d.model) document.getElementById('modelName').value = d.model;
-          document.getElementById('apiKey').value = d.apiKey || DEFAULT_KEY;
-          return;
-        } catch (e) {}
+    function loadEngineConfig() {
+      const raw = localStorage.getItem('ziad_ultra_engine');
+      if (!raw) {
+        document.getElementById('activeEngineBadge').textContent = 'المحرك: POLLINATIONS';
+        return;
       }
-      document.getElementById('apiKey').value = DEFAULT_KEY;
-      saveSettings();
+      try {
+        const cfg = JSON.parse(raw);
+        if (cfg.engine) document.getElementById('engineSelect').value = cfg.engine;
+        handleEngineSwitch();
+        if (cfg.model) document.getElementById('modelInput').value = cfg.model;
+        if (cfg.key) document.getElementById('keyInput').value = cfg.key;
+        if (cfg.customUrl) document.getElementById('customEndpoint').value = cfg.customUrl;
+        document.getElementById('activeEngineBadge').textContent = 'المحرك: ' + (cfg.engine || 'pollinations').toUpperCase();
+      } catch (e) {}
     }
 
-    function cleanCodeFence(txt) {
-      return txt
-        .replace(/^```[a-zA-Z0-9_-]*\s*/m, '')
-        .replace(/\s*```\s*$/m, '')
-        .trim();
+    function setPipeline(stage) {
+      const s1 = document.getElementById('step1');
+      const s2 = document.getElementById('step2');
+      const s3 = document.getElementById('step3');
+      [s1, s2, s3].forEach(s => s.className = 'step-pill');
+      if (stage === 1) {
+        s1.classList.add('working');
+      } else if (stage === 2) {
+        s1.classList.add('done');
+        s2.classList.add('working');
+      } else if (stage === 3) {
+        s1.classList.add('done');
+        s2.classList.add('done');
+        s3.classList.add('done');
+      }
     }
 
-    async function callAgentModel(messages) {
-      const provider = document.getElementById('provider').value;
-      const model = document.getElementById('modelName').value.trim();
-      const apiKey = document.getElementById('apiKey').value.trim() || DEFAULT_KEY;
+    function stripFences(txt) {
+      const match = txt.match(/```[a-zA-Z0-9_-]*\n([\s\S]*?)```/);
+      if (match && match[1]) return match[1].trim();
+      return txt.replace(/^```[a-zA-Z0-9_-]*\s*/m, '').replace(/\s*```\s*$/m, '').trim();
+    }
 
-      const url = provider === 'groq'
-        ? 'https://api.groq.com/openai/v1/chat/completions'
-        : 'https://openrouter.ai/api/v1/chat/completions';
+    async function dispatchAI(messages) {
+      const engine = document.getElementById('engineSelect').value;
+      const model = document.getElementById('modelInput').value.trim() || 'openai';
+      const key = document.getElementById('keyInput').value.trim();
+
+      if (engine === 'pollinations') {
+        const res = await fetch('https://text.pollinations.ai/openai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model, messages })
+        });
+        if (!res.ok) throw new Error('تعذر الاتصال بمحرك Pollinations (' + res.status + ')');
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || '';
+      }
+
+      let url = 'https://openrouter.ai/api/v1/chat/completions';
+      if (engine === 'groq') url = 'https://api.groq.com/openai/v1/chat/completions';
+      if (engine === 'custom') url = document.getElementById('customEndpoint').value.trim();
+
+      if (!key) throw new Error('هذا المحرك يحتاج مفتاح API Key في تبويب "المحركات والـ API".');
 
       const headers = {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + apiKey
+        'Authorization': 'Bearer ' + key
       };
-
-      if (provider === 'openrouter') {
+      if (engine === 'openrouter') {
         headers['HTTP-Referer'] = window.location.origin;
-        headers['X-Title'] = 'ZIAD Agent Studio';
+        headers['X-Title'] = 'ZIAD Ultra Agent';
       }
 
       const res = await fetch(url, {
         method: 'POST',
         headers,
-        body: JSON.stringify({
-          model,
-          messages,
-          temperature: 0.4
-        })
+        body: JSON.stringify({ model, messages, temperature: 0.45 })
       });
-
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error?.message || ('خطأ من المزود: ' + res.status));
-      }
+      if (!res.ok) throw new Error(data?.error?.message || ('خطأ من المحرك: ' + res.status));
       return data.choices?.[0]?.message?.content || '';
     }
 
-    async function runAgent() {
-      const role = document.getElementById('agentRole').value;
-      const style = document.getElementById('agentStyle').value;
-      const prompt = document.getElementById('promptInput').value.trim();
-      const statusEl = document.getElementById('agentStatus');
-      const logEl = document.getElementById('agentLog');
+    async function executeCommand(isRefine) {
+      const cmd = document.getElementById('commandInput').value.trim();
+      const tone = document.getElementById('toneSelect').value;
+      const rule = document.getElementById('customRule').value.trim();
+      const statusEl = document.getElementById('execStatus');
 
-      if (!prompt) {
-        statusEl.textContent = 'اكتب المطلوب للـ Agent الأول.';
+      if (!cmd) {
+        statusEl.textContent = 'اكتب الأمر المطلوب أولاً.';
         return;
       }
 
-      statusEl.textContent = 'جاري تنفيذ الأمر بواسطة الـ Agent...';
-      logEl.textContent = '1. تحليل الطلب وتحديد البنية...\n2. توليد الكود المطلوب...';
+      setPipeline(1);
+      statusEl.textContent = 'جاري تحليل الأمر وتجهيز التنفيذ...';
 
-      const systemMsg =
-        'أنت وكيل برمجي ذكي (Coding Agent) للمطور زياد. ' +
-        'المطلوب منك كتابة كود نظيف وكامل وشغال دون اختصار أو علامات حذف مثل (...). ' +
-        'إذا كان المطلوب أداة ويب، أخرج ملف HTML كامل يحتوي على CSS وJS شغالين. ' +
-        'أخرج الكود فقط داخل كتلة كود واحدة دون مقدمات طويلة.';
+      const sysPrompt =
+        `${MODE_INSTRUCTIONS[currentMode]} ` +
+        `أسلوب التنفيذ المطلوب: ${tone}. ` +
+        (rule ? `تعليمات إضافية من المطور: ${rule}. ` : '') +
+        `إذا طُلب منك كود، أخرج الكود كاملاً وعملياً دون أي اختصار.`;
 
-      const userMsg =
-        `نوع الأداة / الدور: ${role}\n` +
-        `طريقة الاستخدام والأسلوب: ${style}\n` +
-        `المطلوب تنفيذه بدقة:\n${prompt}`;
+      if (!isRefine || !conversation.length) {
+        conversation = [
+          { role: 'system', content: sysPrompt },
+          { role: 'user', content: cmd }
+        ];
+      } else {
+        conversation.push({ role: 'user', content: `عدّل وطوّر الناتج السابق بناءً على التالي:\n${cmd}` });
+      }
 
       try {
-        const rawReply = await callAgentModel([
-          { role: 'system', content: systemMsg },
-          { role: 'user', content: userMsg }
-        ]);
-        const code = cleanCodeFence(rawReply);
-        document.getElementById('outCode').value = code;
-        logEl.textContent = '1. تم تحليل الطلب.\n2. تم بناء الكود بنجاح.\n3. جاهز للمعاينة أو النسخ أو التطوير.';
-        statusEl.textContent = 'اكتمل بناء الكود بواسطة الـ Agent.';
-        if (code.includes('<html') || code.includes('<!DOCTYPE') || code.includes('<div')) {
-          runPreview();
+        setPipeline(2);
+        statusEl.textContent = 'الـ Agent يبني النتيجة الآن...';
+        const reply = await dispatchAI(conversation);
+        conversation.push({ role: 'assistant', content: reply });
+
+        const cleanOut = (currentMode === 'web' || currentMode === 'python' || currentMode === 'debugger')
+          ? stripFences(reply)
+          : reply.trim();
+
+        document.getElementById('outputBox').value = cleanOut;
+        setPipeline(3);
+        statusEl.textContent = 'تم التنفيذ بنجاح!';
+
+        if (cleanOut.includes('<!DOCTYPE') || cleanOut.includes('<html') || cleanOut.includes('<body')) {
+          previewCode();
         }
       } catch (err) {
-        logEl.textContent = 'فشل التنفيذ: ' + err.message;
-        statusEl.textContent = err.message;
+        statusEl.textContent = 'تنبيه: ' + err.message;
       }
     }
 
-    async function refineAgent() {
-      const currentCode = document.getElementById('outCode').value.trim();
-      const tweak = document.getElementById('promptInput').value.trim();
-      const statusEl = document.getElementById('agentStatus');
-      const logEl = document.getElementById('agentLog');
+    function resetSession() {
+      conversation = [];
+      document.getElementById('outputBox').value = '';
+      document.getElementById('liveFrame').srcdoc = '';
+      setPipeline(0);
+      document.getElementById('execStatus').textContent = 'تم بدء جلسة جديدة.';
+    }
 
-      if (!currentCode) {
-        statusEl.textContent = 'مفيش كود حالي لتطويره. شغّل الـ Agent الأول.';
+    function copyResult() {
+      navigator.clipboard.writeText(document.getElementById('outputBox').value);
+      document.getElementById('execStatus').textContent = 'تم نسخ النتيجة للحافظة.';
+    }
+
+    function previewCode() {
+      const code = stripFences(document.getElementById('outputBox').value);
+      document.getElementById('liveFrame').srcdoc = code;
+    }
+
+    function downloadResult() {
+      const content = document.getElementById('outputBox').value;
+      if (!content.trim()) return;
+      let ext = 'txt';
+      if (content.includes('<html') || content.includes('<!DOCTYPE')) ext = 'html';
+      else if (currentMode === 'python' || content.includes('def ') || content.includes('import ')) ext = 'py';
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ziad_agent_${Date.now()}.${ext}`;
+      a.click();
+    }
+
+    function saveToVault() {
+      const content = document.getElementById('outputBox').value.trim();
+      const title = document.getElementById('commandInput').value.trim().slice(0, 45) || 'أداة محفوظة';
+      if (!content) return;
+      const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
+      items.unshift({
+        id: Date.now(),
+        title,
+        mode: currentMode,
+        content,
+        date: new Date().toLocaleDateString('ar-EG')
+      });
+      localStorage.setItem('ziad_ultra_vault', JSON.stringify(items));
+      document.getElementById('execStatus').textContent = 'تم حفظ الأداة في مكتبتك.';
+    }
+
+    function renderVault() {
+      const listEl = document.getElementById('vaultList');
+      const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
+      if (!items.length) {
+        listEl.innerHTML = '<p style="color:#94a3b8;">المكتبة فاضية حالياً. نفّذ أي أمر واضغط "حفظ بالمكتبة".</p>';
         return;
       }
-      if (!tweak) {
-        statusEl.textContent = 'اكتب في مربع الأمر إيه التعديل أو الإضافة اللي عايزها على الكود.';
-        return;
-      }
+      listEl.innerHTML = items.map(item => `
+        <div class="vault-item">
+          <div class="vault-head">
+            <span class="vault-title">${item.title}</span>
+            <span class="vault-tag">${item.mode} • ${item.date}</span>
+          </div>
+          <div class="vault-preview">${item.content.replace(/</g, '&lt;')}</div>
+          <div class="btn-grid">
+            <button class="btn btn-dark" onclick="openFromVault(${item.id})">فتح في غرفة التنفيذ</button>
+            <button class="btn btn-dark" style="color:#fca5a5;" onclick="deleteFromVault(${item.id})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
 
-      statusEl.textContent = 'جاري تطوير الكود الحالي...';
-      logEl.textContent = 'جاري مراجعة الكود الحالي وتطبيق التعديلات المطلوبة...';
+    function openFromVault(id) {
+      const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('outputBox').value = item.content;
+      switchView('workspace', document.querySelector('.nav-btn'));
+      if (item.content.includes('<html') || item.content.includes('<!DOCTYPE')) previewCode();
+    }
 
+    function deleteFromVault(id) {
+      let items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
+      items = items.filter(x => x.id !== id);
+      localStorage.setItem('ziad_ultra_vault', JSON.stringify(items));
+      renderVault();
+    }
+
+    async function testEngine() {
+      const st = document.getElementById('engineStatus');
+      st.textContent = 'جاري اختبار الاتصال...';
       try {
-        const rawReply = await callAgentModel([
-          {
-            role: 'system',
-            content: 'أنت وكيل برمجي ذكي. عدّل الكود المرفق حسب تعليمات المستخدم وأرجع الكود الكامل بعد التعديل فقط دون اختصار.'
-          },
-          {
-            role: 'user',
-            content: `التعديلات المطلوبة:\n${tweak}\n\nالكود الحالي:\n${currentCode}`
-          }
-        ]);
-        const updated = cleanCodeFence(rawReply);
-        document.getElementById('outCode').value = updated;
-        logEl.textContent = 'تم تحديث الكود وتطبيق التعديلات بنجاح.';
-        statusEl.textContent = 'تم التطوير.';
-        if (updated.includes('<html') || updated.includes('<!DOCTYPE') || updated.includes('<div')) {
-          runPreview();
-        }
-      } catch (err) {
-        logEl.textContent = 'خطأ أثناء التطوير: ' + err.message;
-        statusEl.textContent = err.message;
+        const res = await dispatchAI([{ role: 'user', content: 'اكتب كلمة: جاهز' }]);
+        st.textContent = 'نجح الاتصال! رد المحرك: ' + res.trim();
+      } catch (e) {
+        st.textContent = 'فشل الاتصال: ' + e.message;
       }
     }
 
-    function copyOut() {
-      const v = document.getElementById('outCode').value;
-      navigator.clipboard.writeText(v);
-      document.getElementById('agentStatus').textContent = 'تم نسخ الكود.';
+    function runDecorator() {
+      const txt = document.getElementById('decoInput').value.trim() || '𝒁𝑰𝑨𝑫';
+      document.getElementById('decoResult').value =
+`✧･ﾟ: ✧･ﾟ: ${txt} :･ﾟ✧:･ﾟ✧
+
+╔══════════════════════╗
+   ${txt}
+╚══════════════════════╝
+
+— 𝒁𝑰𝑨𝑫 | ^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^° —`;
     }
 
-    function runPreview() {
-      const code = document.getElementById('outCode').value;
-      document.getElementById('previewFrame').srcdoc = code;
+    function extractCleanCode() {
+      const raw = document.getElementById('cleanInput').value;
+      document.getElementById('cleanInput').value = stripFences(raw);
     }
 
-    loadSettings();
+    loadEngineConfig();
   </script>
 </body>
 </html>
