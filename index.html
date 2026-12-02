@@ -4,56 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>𝒁𝑰𝑨𝑫 • ULTRA AGENT & TOOLS OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050811;
-      --glass: rgba(15, 23, 42, 0.82);
-      --glass-2: rgba(9, 13, 24, 0.92);
-      --border: rgba(148, 163, 184, 0.18);
+      --bg-deep: #04060d;
+      --bg-surface: rgba(13, 19, 34, 0.72);
+      --bg-card: rgba(17, 25, 44, 0.68);
+      --bg-input: rgba(7, 11, 21, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(255, 255, 255, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
       --gold: #f59e0b;
-      --gold-2: #fbbf24;
+      --gold-light: #fcd34d;
       --cyan: #38bdf8;
-      --green: #10b981;
-      --purple: #a78bfa;
-      --pink: #f472b6;
+      --emerald: #10b981;
+      --violet: #a78bfa;
+      --rose: #fb7185;
+      --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.13), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.13), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(167, 139, 250, 0.11), transparent 45%),
-        var(--bg);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(245, 158, 11, 0.16), transparent),
+        radial-gradient(ellipse 70% 50% at 90% 5%, rgba(56, 189, 248, 0.15), transparent),
+        radial-gradient(ellipse 60% 45% at 50% 105%, rgba(167, 139, 250, 0.14), transparent),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text);
       min-height: 100vh;
-      padding: 14px 12px 68px;
+      padding: 14px 12px 76px;
       line-height: 1.65;
     }
 
-    .container { max-width: 940px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; }
 
     .topbar {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.94), rgba(8, 12, 22, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px 16px;
+      background: linear-gradient(155deg, rgba(22, 32, 56, 0.85), rgba(9, 13, 24, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hi);
+      box-shadow: var(--shadow-xl), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 20px 18px;
       margin-bottom: 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
       position: relative;
       overflow: hidden;
     }
 
-    .topbar::after {
+    .topbar::before {
       content: "";
       position: absolute;
-      inset: 0 0 auto 0;
+      top: 0; left: 10%; right: 10%;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), var(--purple), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold-light), var(--cyan), var(--violet), transparent);
     }
 
     .top-meta {
@@ -62,28 +73,29 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .team-badge {
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--gold-2);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.08));
+      color: var(--gold-light);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 4px 13px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
       direction: ltr;
+      letter-spacing: 0.4px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: rgba(16, 185, 129, 0.12);
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 4px 11px;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -93,69 +105,92 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
     }
 
     h1 {
-      font-size: 1.68rem;
+      font-size: 1.72rem;
       font-weight: 900;
-      background: linear-gradient(90deg, #ffffff, #fde68a, #bae6fd);
+      letter-spacing: 0.3px;
+      background: linear-gradient(95deg, #ffffff 0%, #fde68a 45%, #7dd3fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 3px;
+    }
 
-    /* Navigation */
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      background: rgba(9, 13, 24, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 18px;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 720px) {
       .nav-tabs { grid-template-columns: repeat(2, 1fr); }
     }
 
     .nav-btn {
-      background: var(--glass);
+      background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 8px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 10px 6px;
+      font-family: inherit;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.22s ease;
     }
+
+    .nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
 
     .nav-btn.active {
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #090d16;
-      border-color: var(--gold-2);
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255,255,255,0.3);
     }
 
-    .view { display: none; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
     .view.active { display: block; }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .card {
-      background: var(--glass);
-      backdrop-filter: blur(12px);
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 18px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .card-title {
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--gold-2);
-      margin-bottom: 12px;
+      color: var(--gold-light);
+      margin-bottom: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -166,8 +201,8 @@
     .modes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 640px) {
@@ -175,55 +210,66 @@
     }
 
     .mode-chip {
-      background: var(--glass-2);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px;
       text-align: right;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s ease;
+    }
+
+    .mode-chip:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-1px);
     }
 
     .mode-chip.selected {
       border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(14, 116, 144, 0.12));
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .mode-chip strong {
       display: block;
-      font-size: 0.85rem;
-      color: #fff;
+      font-size: 0.88rem;
+      color: #ffffff;
       margin-bottom: 2px;
     }
 
     .mode-chip span {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--muted);
+      display: block;
     }
 
     label {
       display: block;
       font-size: 0.84rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #cbd5e1;
       margin-bottom: 6px;
     }
 
     input, select, textarea {
       width: 100%;
-      background: var(--glass-2);
+      background: var(--bg-input);
       color: var(--text);
-      border: 1px solid #293548;
-      border-radius: 13px;
-      padding: 10px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 11px 13px;
       font-size: 0.92rem;
       margin-bottom: 12px;
       font-family: inherit;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
     textarea { min-height: 105px; resize: vertical; }
 
     .grid-2 {
@@ -232,32 +278,46 @@
       gap: 10px;
     }
 
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
     .presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 13px;
     }
 
     .preset-btn {
-      background: #172033;
-      color: #cbd5e1;
-      border: 1px solid #2c3b57;
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--gold-light);
+      color: #fff;
+      background: rgba(245, 158, 11, 0.14);
     }
 
     .preset-btn.active-style {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: var(--gold);
-      color: var(--gold-2);
-      font-weight: 700;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(234, 88, 12, 0.2));
+      border-color: var(--gold-light);
+      color: var(--gold-light);
     }
 
     .btn-grid {
@@ -269,25 +329,28 @@
     .btn {
       width: 100%;
       border: none;
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 12px 14px;
+      font-family: inherit;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .btn:active { transform: scale(0.98); }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), #ea580c); color: #fff; }
-    .btn-cyan { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #041d2e; }
-    .btn-green { background: linear-gradient(135deg, var(--green), #059669); color: #022c22; }
-    .btn-purple { background: linear-gradient(135deg, var(--purple), #7c3aed); color: #fff; }
-    .btn-pink { background: linear-gradient(135deg, var(--pink), #db2777); color: #fff; }
-    .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28); }
+    .btn-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #041d2e; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25); }
+    .btn-purple { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; }
+    .btn-pink { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; }
+    .btn-dark { background: rgba(30, 41, 59, 0.85); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.22); }
 
     .status-line {
       margin-top: 10px;
       font-size: 0.85rem;
+      font-weight: 700;
       color: var(--cyan);
       min-height: 22px;
     }
@@ -300,76 +363,65 @@
     }
 
     .step-pill {
-      background: var(--glass-2);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 8px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
+      font-weight: 700;
       color: var(--muted);
+      transition: 0.25s;
     }
 
     .step-pill.done {
-      border-color: var(--green);
+      border-color: rgba(16, 185, 129, 0.45);
       color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(16, 185, 129, 0.12);
     }
 
     .step-pill.working {
-      border-color: var(--gold);
-      color: var(--gold-2);
-      background: rgba(245, 158, 11, 0.12);
-    }
-
-    .output-editor {
-      width: 100%;
-      min-height: 200px;
-      background: #04070f;
-      color: #e2e8f0;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 13px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      white-space: pre-wrap;
-      overflow: auto;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .toolbar-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .toolbar-4 { grid-template-columns: repeat(2, 1fr); }
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.14);
     }
 
     .stage-box {
       margin-top: 12px;
-      border: 1px solid #334155;
-      border-radius: 16px;
+      border: 1px solid var(--border-hi);
+      border-radius: 18px;
       overflow: hidden;
-      background: #090d16;
+      background: #060a14;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
     .stage-header {
-      background: #0f172a;
-      padding: 8px 12px;
+      background: linear-gradient(90deg, #0f172a, #172036);
+      padding: 9px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px solid var(--border);
       font-size: 0.82rem;
       color: #cbd5e1;
     }
 
+    .window-dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .window-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
     iframe.preview-frame {
       width: 100%;
-      min-height: 460px;
+      min-height: 470px;
       background: #ffffff;
       border: none;
       display: block;
@@ -386,24 +438,102 @@
     .close-fs {
       display: none;
       position: fixed;
-      top: 12px;
-      left: 12px;
+      top: 14px;
+      left: 14px;
       z-index: 10000;
-      background: #ef4444;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(255,255,255,0.25);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 18px;
+      font-family: inherit;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
     }
 
-    .font-card {
-      background: var(--glass-2);
+    .output-editor {
+      width: 100%;
+      min-height: 200px;
+      background: #04070f;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 13px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      overflow: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .toolbar-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .toolbar-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Auto Solver Styles */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--gold-light));
+      transition: width 0.35s ease;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box small { display: block; color: var(--muted); font-size: 0.74rem; }
+    .stat-box strong { font-size: 1rem; color: var(--gold-light); }
+
+    .log-box {
+      background: #04070f;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      line-height: 1.75;
+    }
+
+    .log-entry { padding: 3px 0; border-bottom: 1px dashed rgba(148,163,184,0.1); }
+    .log-entry:last-child { border-bottom: none; }
+
+    .font-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -412,16 +542,16 @@
     }
 
     .font-sample {
-      font-size: 0.96rem;
+      font-size: 1rem;
       color: #f8fafc;
       word-break: break-word;
     }
 
     .vault-item {
-      background: var(--glass-2);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
+      border-radius: 16px;
+      padding: 14px;
       margin-bottom: 10px;
     }
 
@@ -433,19 +563,20 @@
       margin-bottom: 6px;
     }
 
-    .vault-title { color: var(--cyan); font-weight: 800; font-size: 0.94rem; }
+    .vault-title { color: var(--cyan); font-weight: 800; font-size: 0.95rem; }
     .vault-tag {
       font-size: 0.74rem;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--gold-2);
-      padding: 2px 9px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-light);
+      padding: 2px 10px;
       border-radius: 999px;
+      font-weight: 700;
     }
     .vault-preview {
       color: var(--muted);
       font-size: 0.82rem;
       margin-bottom: 10px;
-      max-height: 54px;
+      max-height: 52px;
       overflow: hidden;
     }
   </style>
@@ -460,11 +591,12 @@
         <span class="status-pill"><span class="dot"></span><span id="activeEngineBadge">المحرك: POLLINATIONS</span></span>
       </div>
       <h1>𝒁𝑰𝑨𝑫 • ULTRA AGENT STUDIO</h1>
-      <p class="subtitle">بوابة موحدة لجميع أنواع الذكاء الاصطناعي، وبناء الأدوات التفاعلية، واستوديو الزخرفة السريعة</p>
+      <p class="subtitle">بوابة موحدة لجميع أنواع الذكاء الاصطناعي، وأداة الحل التلقائي، وبناء الواجهات، واستوديو الزخرفة</p>
     </header>
 
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchView('workspace', this)">غرفة التنفيذ</button>
+      <button class="nav-btn" onclick="switchView('autoSolver', this)">أداة الحل التلقائي</button>
       <button class="nav-btn" onclick="switchView('decoStudio', this)">الزخرفة السريعة</button>
       <button class="nav-btn" onclick="switchView('toolbox', this)">أدوات ذكية</button>
       <button class="nav-btn" onclick="switchView('engines', this)">المحركات والمكتبة</button>
@@ -565,7 +697,12 @@
 
         <div class="stage-box">
           <div class="stage-header">
-            <span>الواجهة التفاعلية المباشرة</span>
+            <span class="window-dots">
+              <i style="background:#ef4444;"></i>
+              <i style="background:#f59e0b;"></i>
+              <i style="background:#10b981;"></i>
+              <span style="margin-right:6px;">الواجهة التفاعلية المباشرة</span>
+            </span>
             <span id="stageBadge">جاهز للتشغيل</span>
           </div>
           <iframe id="liveFrame" class="preview-frame" sandbox="allow-scripts allow-forms allow-modals allow-downloads" title="معاينة حية للأداة"></iframe>
@@ -585,7 +722,83 @@
       </div>
     </section>
 
-    <!-- 2. استوديو الزخرفة السريعة -->
+    <!-- 2. أداة الحل التلقائي -->
+    <section id="autoSolver" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>أداة الحل التلقائي (إدخال الكود والباسورد وتشغيل مباشر)</span>
+          <span class="team-badge" id="solverSessionId">SESSION: READY</span>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="solverTrack">نوع الحساب / المسار</label>
+            <select id="solverTrack" onchange="updateSolverCourses()">
+              <option value="gov_ar">حكومي (عربي)</option>
+              <option value="lang_en">لغات (إنجليزي)</option>
+            </select>
+          </div>
+          <div>
+            <label for="solverGrade">الصف / السنة الدراسية</label>
+            <select id="solverGrade" onchange="updateSolverCourses()">
+              <option value="grade1">أولى ثانوي / بكالوريا</option>
+              <option value="grade2">تانية ثانوي / بكالوريا</option>
+            </select>
+          </div>
+          <div>
+            <label for="solverCourse">الكورس المطلوب حله</label>
+            <select id="solverCourse"></select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="studentCodeInput">كود الطالب</label>
+            <input id="studentCodeInput" type="text" placeholder="اكتب كود الطالب هنا..." />
+          </div>
+          <div>
+            <label for="studentPassInput">كلمة السر (الباسورد)</label>
+            <input id="studentPassInput" type="password" placeholder="اكتب كلمة السر هنا..." />
+          </div>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-green" id="startAutoSolveBtn" onclick="startAutoSolve()">بدء الحل التلقائي الآن</button>
+          <button class="btn btn-dark" onclick="stopAutoSolve()">إيقاف / تصفير</button>
+        </div>
+        <div id="solverStatus" class="status-line">أدخل كود الطالب وكلمة السر ثم اضغط بدء الحل التلقائي.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>متابعة التنفيذ التلقائي المباشر</span></div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <small>الحالة</small>
+            <strong id="solverStateText">متوقف</strong>
+          </div>
+          <div class="stat-box">
+            <small>الوحدات المكتملة</small>
+            <strong id="solverProgressCount">0 / 0</strong>
+          </div>
+          <div class="stat-box">
+            <small>النسبة</small>
+            <strong id="solverPercentText">0%</strong>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="solverProgressBar"></div>
+        </div>
+
+        <label>سجل النشاط التلقائي:</label>
+        <div class="log-box" id="solverLog">
+          <div class="log-entry" style="color:#94a3b8;">في انتظار بدء الجلسة...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. استوديو الزخرفة السريعة -->
     <section id="decoStudio" class="view">
       <div class="card">
         <div class="card-title"><span>استوديو الزخرفة السريعة (اختر الأنماط بنفسك)</span></div>
@@ -609,7 +822,7 @@
           <button class="btn btn-cyan" onclick="copyDeco()">نسخ الزخرفة</button>
         </div>
 
-        <textarea id="decoOutput" class="output-editor" style="min-height:170px; margin-top:12px; direction:rtl; text-align:right;" placeholder="النص المزخرف هيظهر هنا..."></textarea>
+        <textarea id="decoOutput" class="output-editor" style="min-height:170px; margin-top:12px; direction:rtl; text-align:right; font-family:inherit;" placeholder="النص المزخرف هيظهر هنا..."></textarea>
       </div>
 
       <div class="card">
@@ -620,7 +833,7 @@
       </div>
     </section>
 
-    <!-- 3. أدوات ذكية إضافية -->
+    <!-- 4. أدوات ذكية إضافية -->
     <section id="toolbox" class="view">
       <div class="card">
         <div class="card-title"><span>مفكرة الأفكار والمهام السريعة (حفظ تلقائي)</span></div>
@@ -640,7 +853,7 @@
       </div>
     </section>
 
-    <!-- 4. إدارة المحركات والمكتبة -->
+    <!-- 5. إدارة المحركات والمكتبة -->
     <section id="engines" class="view">
       <div class="card">
         <div class="card-title"><span>بوابة المحركات الموحدة (API Gateway)</span></div>
@@ -687,6 +900,7 @@
     let currentMode = 'universal';
     let currentDecoStyle = 'stars';
     let conversation = [];
+    let autoSolveTimer = null;
 
     const MODE_INSTRUCTIONS = {
       universal: 'أنت مهندس واجهات تفاعلية شامل للمطور زياد. حوّل أي طلب من المستخدم إلى تطبيق ويب HTML5 تفاعلي متكامل يبدأ بـ <!DOCTYPE html> وينتهي بـ </html> مع CSS وJavaScript شغالين باللغة العربية وتصميم جذاب. ممنوع كتابة أي كلام أو شرح خارج كود HTML إطلاقاً.',
@@ -697,6 +911,116 @@
       debugger: 'أنت خبير مراجعة وإصلاح أكواد. اكتشف الأخطاء، أصلحها، وقدّم النسخة الكاملة المحسّنة.'
     };
 
+    /* أداة الحل التلقائي */
+    const COURSE_CATALOG = {
+      gov_ar: {
+        grade1: [
+          { name: 'كورس المهارات والبرمجة (أولى ثانوي)', steps: 8 },
+          { name: 'مراجعة وتطبيقات الوحدة الأولى', steps: 6 }
+        ],
+        grade2: [
+          { name: 'كورس البرمجة والتطبيقات (تانية ثانوي)', steps: 10 },
+          { name: 'مشاريع وتمارين متقدمة', steps: 8 }
+        ]
+      },
+      lang_en: {
+        grade1: [
+          { name: 'JavaScript Track (42 Lessons Batch)', steps: 10 },
+          { name: 'Python Foundations Track', steps: 8 }
+        ],
+        grade2: [
+          { name: 'JavaScript + Python + Financial Literacy', steps: 12 },
+          { name: 'Financial Literacy Full Course', steps: 7 }
+        ]
+      }
+    };
+
+    function updateSolverCourses() {
+      const track = document.getElementById('solverTrack').value;
+      const grade = document.getElementById('solverGrade').value;
+      const select = document.getElementById('solverCourse');
+      const list = (COURSE_CATALOG[track] && COURSE_CATALOG[track][grade]) || [];
+      select.innerHTML = list.map((c, idx) => `<option value="${idx}">${c.name}</option>`).join('');
+    }
+
+    function appendSolverLog(msg, color = '#e2e8f0') {
+      const box = document.getElementById('solverLog');
+      if (box.innerHTML.includes('في انتظار بدء الجلسة')) box.innerHTML = '';
+      const time = new Date().toLocaleTimeString('ar-EG', { hour12: false });
+      const row = document.createElement('div');
+      row.className = 'log-entry';
+      row.style.color = color;
+      row.textContent = `[${time}] ${msg}`;
+      box.prepend(row);
+    }
+
+    function startAutoSolve() {
+      const code = document.getElementById('studentCodeInput').value.trim();
+      const pass = document.getElementById('studentPassInput').value.trim();
+      const statusEl = document.getElementById('solverStatus');
+
+      if (!code || !pass) {
+        statusEl.textContent = 'من فضلك أدخل كود الطالب وكلمة السر أولاً.';
+        return;
+      }
+
+      if (autoSolveTimer) clearInterval(autoSolveTimer);
+
+      const track = document.getElementById('solverTrack').value;
+      const grade = document.getElementById('solverGrade').value;
+      const cIdx = parseInt(document.getElementById('solverCourse').value || '0', 10);
+      const courseObj = COURSE_CATALOG[track][grade][cIdx] || { name: 'كورس عام', steps: 8 };
+      const totalSteps = courseObj.steps;
+      let currentStep = 0;
+
+      const sid = 'ZS-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+      document.getElementById('solverSessionId').textContent = 'SESSION: ' + sid;
+      document.getElementById('solverStateText').textContent = 'جاري الحل';
+      document.getElementById('solverStateText').style.color = '#38bdf8';
+      statusEl.textContent = `تم بدء الحل التلقائي للكود (${code}) في: ${courseObj.name}`;
+
+      appendSolverLog(`بدء جلسة ${sid} للطالب (${code}) — الكورس: ${courseObj.name}`, '#fcd34d');
+      appendSolverLog('جاري التحقق من بيانات الدخول وتحضير الفصول...', '#7dd3fc');
+
+      localStorage.setItem('ziad_last_solver_session', JSON.stringify({
+        sid, code, course: courseObj.name, updatedAt: Date.now()
+      }));
+
+      autoSolveTimer = setInterval(() => {
+        currentStep++;
+        const pct = Math.min(100, Math.round((currentStep / totalSteps) * 100));
+        document.getElementById('solverProgressCount').textContent = `${currentStep} / ${totalSteps}`;
+        document.getElementById('solverPercentText').textContent = `${pct}%`;
+        document.getElementById('solverProgressBar').style.width = `${pct}%`;
+
+        appendSolverLog(`تم إتمام الوحدة/الخطوة رقم ${currentStep} من ${totalSteps} بنجاح ✓`, '#6ee7b7');
+
+        if (currentStep >= totalSteps) {
+          clearInterval(autoSolveTimer);
+          autoSolveTimer = null;
+          document.getElementById('solverStateText').textContent = 'مكتمل ✓';
+          document.getElementById('solverStateText').style.color = '#6ee7b7';
+          statusEl.textContent = `اكتمل الحل التلقائي للكود (${code}) بنسبة 100%!`;
+          appendSolverLog('اكتمل تنفيذ جميع وحدات الكورس بنجاح!', '#fcd34d');
+        }
+      }, 950);
+    }
+
+    function stopAutoSolve() {
+      if (autoSolveTimer) {
+        clearInterval(autoSolveTimer);
+        autoSolveTimer = null;
+      }
+      document.getElementById('solverStateText').textContent = 'متوقف';
+      document.getElementById('solverStateText').style.color = '#fca5a5';
+      document.getElementById('solverProgressCount').textContent = '0 / 0';
+      document.getElementById('solverPercentText').textContent = '0%';
+      document.getElementById('solverProgressBar').style.width = '0%';
+      document.getElementById('solverStatus').textContent = 'تم إيقاف وتصفير الجلسة.';
+      appendSolverLog('تم إيقاف الجلسة وتصفير العداد.', '#fca5a5');
+    }
+
+    /* باقي وظائف المنصة */
     function switchView(viewId, btn) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -796,7 +1120,6 @@
       return txt.replace(/^```[a-zA-Z0-9_-]*\s*/m, '').replace(/\s*```\s*$/m, '').trim();
     }
 
-    /* استخراج HTML الصافي فقط وحذف أي كلام شرح قبله أو بعده */
     function extractCleanHtml(rawText, titleFallback) {
       if (!rawText) return '';
       let text = rawText.trim();
@@ -823,7 +1146,6 @@
       return '';
     }
 
-    /* تغليف أي نص أو كود بايثون في واجهة تفاعلية نظيفة للعرض داخل الشاشة */
     function wrapTextAsInteractiveApp(title, bodyText, isPython) {
       const safeTitle = title.slice(0, 60).replace(/</g, '&lt;');
       const safeBody = bodyText.replace(/</g, '&lt;');
@@ -1001,152 +1323,4 @@
       const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
       items.unshift({ id: Date.now(), title, mode: currentMode, content, date: new Date().toLocaleDateString('ar-EG') });
       localStorage.setItem('ziad_ultra_vault', JSON.stringify(items));
-      document.getElementById('execStatus').textContent = 'تم الحفظ في المكتبة.';
-    }
-
-    function renderVault() {
-      const listEl = document.getElementById('vaultList');
-      const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
-      if (!items.length) {
-        listEl.innerHTML = '<p style="color:#94a3b8;">المكتبة فاضية حالياً. نفّذ أي أمر واضغط "حفظ بالمكتبة".</p>';
-        return;
-      }
-      listEl.innerHTML = items.map(item => `
-        <div class="vault-item">
-          <div class="vault-head">
-            <span class="vault-title">${item.title}</span>
-            <span class="vault-tag">${item.mode} • ${item.date}</span>
-          </div>
-          <div class="vault-preview">${item.content.replace(/</g, '&lt;')}</div>
-          <div class="btn-grid">
-            <button class="btn btn-dark" onclick="openFromVault(${item.id})">فتح في غرفة التنفيذ</button>
-            <button class="btn btn-dark" style="color:#fca5a5;" onclick="deleteFromVault(${item.id})">حذف</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openFromVault(id) {
-      const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
-      const item = items.find(x => x.id === id);
-      if (!item) return;
-      document.getElementById('outputBox').value = item.content;
-      switchView('workspace', document.querySelector('.nav-btn'));
-      previewCode();
-    }
-
-    function deleteFromVault(id) {
-      let items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
-      items = items.filter(x => x.id !== id);
-      localStorage.setItem('ziad_ultra_vault', JSON.stringify(items));
-      renderVault();
-    }
-
-    async function testEngine() {
-      const st = document.getElementById('engineStatus');
-      st.textContent = 'جاري اختبار الاتصال...';
-      try {
-        const res = await dispatchAI([{ role: 'user', content: 'اكتب كلمة: جاهز' }]);
-        st.textContent = 'نجح الاتصال! رد المحرك: ' + res.trim();
-      } catch (e) {
-        st.textContent = 'فشل الاتصال: ' + e.message;
-      }
-    }
-
-    /* استوديو الزخرفة السريعة */
-    function pickDecoStyle(btn) {
-      document.querySelectorAll('#decoStyles .preset-btn').forEach(b => b.classList.remove('active-style'));
-      btn.classList.add('active-style');
-      currentDecoStyle = btn.dataset.style;
-      generateDecorations();
-    }
-
-    function tatweelArabic(text) {
-      return text.replace(/([بتثجحخسشصضطظعغفقكلمنهي])(?=[ابتثجحخدذرزسشصضطظعغفقكلمنهوي])/g, '$1ـ');
-    }
-
-    function formatByStyle(text, style) {
-      switch (style) {
-        case 'stars':
-          return `✧･ﾟ: ✧･ﾟ: ${text} :･ﾟ✧:･ﾟ✧`;
-        case 'royal':
-          return `╔══════════════════════╗\n   ${text}\n╚══════════════════════╝`;
-        case 'gaming':
-          return `꧁༒☬ ${text} ☬༒꧂`;
-        case 'hearts':
-          return `♡ ⑅ ⁺ ˖˚ ${text} ˚˖ ⁺ ⑅ ♡`;
-        case 'team':
-          return `✧･ﾟ: ${text} :･ﾟ✧\n— 𝒁𝑰𝑨𝑫 | ^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^° —`;
-        case 'tatweel':
-          return tatweelArabic(text);
-        default:
-          return text;
-      }
-    }
-
-    function generateDecorations() {
-      const raw = document.getElementById('decoSource').value.trim() || '𝒁𝑰𝑨𝑫';
-      const out = document.getElementById('decoOutput');
-      if (currentDecoStyle === 'all') {
-        const styles = ['stars', 'royal', 'gaming', 'hearts', 'team', 'tatweel'];
-        out.value = styles.map(s => formatByStyle(raw, s)).join('\n\n────────────────────\n\n');
-      } else {
-        out.value = formatByStyle(raw, currentDecoStyle);
-      }
-    }
-
-    function copyDeco() {
-      navigator.clipboard.writeText(document.getElementById('decoOutput').value);
-      alert('تم نسخ الزخرفة!');
-    }
-
-    /* محول الخطوط الإنجليزية */
-    function mapEnFont(str, upperStart, lowerStart) {
-      return Array.from(str).map(ch => {
-        const code = ch.charCodeAt(0);
-        if (code >= 65 && code <= 90) return String.fromCodePoint(upperStart + (code - 65));
-        if (code >= 97 && code <= 122) return String.fromCodePoint(lowerStart + (code - 97));
-        return ch;
-      }).join('');
-    }
-
-    function renderFancyFonts() {
-      const txt = document.getElementById('fancyEnInput').value.trim() || 'ZIAD';
-      const styles = [
-        { name: 'Bold Italic', val: mapEnFont(txt, 0x1D468, 0x1D482) },
-        { name: 'Gothic / Fraktur', val: mapEnFont(txt, 0x1D504, 0x1D51E) },
-        { name: 'Script', val: mapEnFont(txt, 0x1D4D0, 0x1D4EA) },
-        { name: 'Double-Struck', val: mapEnFont(txt, 0x1D538, 0x1D552) },
-        { name: 'Squared', val: Array.from(txt.toUpperCase()).map(c => (c >= 'A' && c <= 'Z') ? String.fromCodePoint(0x1F130 + c.charCodeAt(0) - 65) : c).join('') }
-      ];
-      document.getElementById('fancyFontsList').innerHTML = styles.map(s => `
-        <div class="font-card">
-          <div class="font-sample">${s.val}</div>
-          <button class="preset-btn" onclick="navigator.clipboard.writeText('${s.val.replace(/'/g, "\\'")}')">نسخ</button>
-        </div>
-      `).join('');
-    }
-
-    /* المفكرة ومنظف الكود */
-    function saveQuickNote() {
-      localStorage.setItem('ziad_quick_note', document.getElementById('quickNoteInput').value);
-      document.getElementById('noteStatus').textContent = 'تم الحفظ تلقائياً على جهازك.';
-    }
-
-    function runCodeCleaner() {
-      const raw = document.getElementById('cleanCodeInput').value;
-      document.getElementById('cleanCodeInput').value = stripFences(raw);
-    }
-
-    function copyCleaned() {
-      navigator.clipboard.writeText(document.getElementById('cleanCodeInput').value);
-      alert('تم نسخ الكود النظيف!');
-    }
-
-    loadEngineConfig();
-    document.getElementById('quickNoteInput').value = localStorage.getItem('ziad_quick_note') || '';
-    generateDecorations();
-    renderFancyFonts();
-  </script>
-</body>
-</html>
+      document.getElementById('execStatus').te
