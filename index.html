@@ -160,6 +160,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .modes-grid {
@@ -322,7 +323,7 @@
 
     .output-editor {
       width: 100%;
-      min-height: 240px;
+      min-height: 200px;
       background: #04070f;
       color: #e2e8f0;
       border: 1px solid #1e293b;
@@ -332,6 +333,8 @@
       font-size: 0.85rem;
       white-space: pre-wrap;
       overflow: auto;
+      direction: ltr;
+      text-align: left;
     }
 
     .toolbar-4 {
@@ -345,13 +348,55 @@
       .toolbar-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
+    .stage-box {
+      margin-top: 12px;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #090d16;
+    }
+
+    .stage-header {
+      background: #0f172a;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
     iframe.preview-frame {
       width: 100%;
-      min-height: 300px;
+      min-height: 460px;
       background: #ffffff;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      margin-top: 12px;
+      border: none;
+      display: block;
+    }
+
+    iframe.preview-frame.fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+    }
+
+    .close-fs {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10000;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
     }
 
     .font-card {
@@ -406,6 +451,8 @@
   </style>
 </head>
 <body>
+  <button id="closeFsBtn" class="close-fs" onclick="toggleFullscreen()">✕ إغلاق ملء الشاشة</button>
+
   <div class="container">
     <header class="topbar">
       <div class="top-meta">
@@ -413,7 +460,7 @@
         <span class="status-pill"><span class="dot"></span><span id="activeEngineBadge">المحرك: POLLINATIONS</span></span>
       </div>
       <h1>𝒁𝑰𝑨𝑫 • ULTRA AGENT STUDIO</h1>
-      <p class="subtitle">بوابة موحدة لجميع أنواع الذكاء الاصطناعي، وبناء الأدوات، واستوديو الزخرفة السريعة</p>
+      <p class="subtitle">بوابة موحدة لجميع أنواع الذكاء الاصطناعي، وبناء الأدوات التفاعلية، واستوديو الزخرفة السريعة</p>
     </header>
 
     <nav class="nav-tabs">
@@ -431,11 +478,11 @@
         <div class="modes-grid" id="modesGrid">
           <div class="mode-chip selected" data-mode="universal" onclick="selectMode(this)">
             <strong>وكيل شامل (Universal)</strong>
-            <span>ينفذ أي أمر في أي مجال</span>
+            <span>ينفذ أي أمر ويعرضه تفاعلياً</span>
           </div>
           <div class="mode-chip" data-mode="web" onclick="selectMode(this)">
             <strong>باني تطبيقات ويب</strong>
-            <span>HTML + CSS + JS مع معاينة</span>
+            <span>HTML + CSS + JS جاهز فوراً</span>
           </div>
           <div class="mode-chip" data-mode="python" onclick="selectMode(this)">
             <strong>مبرمج Python وألعاب</strong>
@@ -443,7 +490,7 @@
           </div>
           <div class="mode-chip" data-mode="study" onclick="selectMode(this)">
             <strong>مساعد دراسي وتلخيص</strong>
-            <span>تلخيص دروس وشرح مبسط</span>
+            <span>بطاقات واختبارات تفاعلية</span>
           </div>
           <div class="mode-chip" data-mode="creative" onclick="selectMode(this)">
             <strong>كاتب ومزخرف نصوص</strong>
@@ -485,13 +532,14 @@
         <label>أوامر سريعة جاهزة:</label>
         <div class="presets">
           <button class="preset-btn" onclick="applyPreset('web', 'ابني لي أداة ويب لتحويل الصور إلى ملصقات بحجم 512x512 مع قص دائري أو مربع وزر تحميل مباشر.')">صانع ملصقات واتساب</button>
+          <button class="preset-btn" onclick="applyPreset('web', 'انشئ صفحة ويب تفاعلية منسقة بألوان رائعة تحتوي على منهج اللغة العربية للصف الاول الثانوي مع بطاقات دروس واختبار تفاعلي')">منهج عربي 1 ثانوي</button>
           <button class="preset-btn" onclick="applyPreset('python', 'اكتب لعبة بايثون نصية متكاملة فيها نظام صحة وهجوم وعلاج ومستويات وحفظ أعلى نتيجة.')">لعبة بايثون كاملة</button>
           <button class="preset-btn" onclick="applyPreset('web', 'ابني لي لوحة مهام ومذاكرة يومية بوضع ليلي وحفظ تلقائي.')">منظم مذاكرة ومهام</button>
           <button class="preset-btn" onclick="applyPreset('creative', 'اكتب لي رسالة قصيرة راقية ومزخرفة بالعامية المصرية.')">رسالة مزخرفة</button>
         </div>
 
         <label for="commandInput">اكتب أمرك أو الأداة اللي عايز تبنيها دلوقتي</label>
-        <textarea id="commandInput" placeholder="اكتب أي أمر تطلبه... الـ Agent هيفهم نوعه وينفذه فوراً."></textarea>
+        <textarea id="commandInput" placeholder="اكتب أي حاجة تخطر على بالك... الـ Agent هيبنيها ويعرضها قدامك تفاعلياً على طول."></textarea>
 
         <div class="btn-grid">
           <button class="btn btn-gold" onclick="executeCommand(false)">تنفيذ الأمر الآن</button>
@@ -502,26 +550,38 @@
 
       <div class="card">
         <div class="card-title">
-          <span>2. مسار التنفيذ والنتيجة</span>
-          <button class="preset-btn" onclick="resetSession()">جلسة جديدة</button>
+          <span>2. العرض التفاعلي المباشر والنتيجة</span>
+          <div style="display:flex;gap:6px;">
+            <button class="preset-btn" onclick="toggleFullscreen()">⛶ ملء الشاشة</button>
+            <button class="preset-btn" onclick="resetSession()">جلسة جديدة</button>
+          </div>
         </div>
 
         <div class="pipeline">
           <div id="step1" class="step-pill">1. تحليل الأمر</div>
-          <div id="step2" class="step-pill">2. بناء التنفيذ</div>
-          <div id="step3" class="step-pill">3. جاهز للتشغيل</div>
+          <div id="step2" class="step-pill">2. بناء الواجهة</div>
+          <div id="step3" class="step-pill">3. تشغيل تفاعلي</div>
         </div>
 
-        <textarea id="outputBox" class="output-editor" spellcheck="false" placeholder="النتيجة أو الكود الكامل هيظهر هنا..."></textarea>
+        <div class="stage-box">
+          <div class="stage-header">
+            <span>الواجهة التفاعلية المباشرة</span>
+            <span id="stageBadge">جاهز للتشغيل</span>
+          </div>
+          <iframe id="liveFrame" class="preview-frame" sandbox="allow-scripts allow-forms allow-modals allow-downloads" title="معاينة حية للأداة"></iframe>
+        </div>
 
         <div class="toolbar-4">
-          <button class="btn btn-cyan" onclick="copyResult()">نسخ</button>
-          <button class="btn btn-dark" onclick="previewCode()">معاينة حية</button>
+          <button class="btn btn-cyan" onclick="copyResult()">نسخ الكود</button>
+          <button class="btn btn-dark" onclick="previewCode()">تحديث المعاينة</button>
           <button class="btn btn-purple" onclick="downloadResult()">تنزيل كملف</button>
           <button class="btn btn-green" onclick="saveToVault()">حفظ بالمكتبة</button>
         </div>
 
-        <iframe id="liveFrame" class="preview-frame" title="معاينة حية للأداة"></iframe>
+        <details style="margin-top:12px;">
+          <summary style="cursor:pointer;color:#94a3b8;font-size:0.85rem;font-weight:700;">عرض / تعديل الكود الخام</summary>
+          <textarea id="outputBox" class="output-editor" style="margin-top:8px;" spellcheck="false" placeholder="الكود الكامل هيظهر هنا..."></textarea>
+        </details>
       </div>
     </section>
 
@@ -549,7 +609,7 @@
           <button class="btn btn-cyan" onclick="copyDeco()">نسخ الزخرفة</button>
         </div>
 
-        <textarea id="decoOutput" class="output-editor" style="min-height:170px; margin-top:12px;" placeholder="النص المزخرف هيظهر هنا..."></textarea>
+        <textarea id="decoOutput" class="output-editor" style="min-height:170px; margin-top:12px; direction:rtl; text-align:right;" placeholder="النص المزخرف هيظهر هنا..."></textarea>
       </div>
 
       <div class="card">
@@ -629,10 +689,10 @@
     let conversation = [];
 
     const MODE_INSTRUCTIONS = {
-      universal: 'أنت وكيل ذكاء اصطناعي شامل للمطور زياد. نفّذ أي أمر يطلبه المستخدم بدقة واحتراف في أي مجال.',
-      web: 'أنت مهندس تطبيقات ويب. اكتب ملف HTML واحد متكامل يحتوي على HTML وCSS وJavaScript شغالين باحتراف وتصميم داكن متجاوب مع الموبايل. أخرج الكود كاملاً بدون اختصار.',
+      universal: 'أنت مهندس واجهات تفاعلية شامل للمطور زياد. حوّل أي طلب من المستخدم إلى تطبيق ويب HTML5 تفاعلي متكامل يبدأ بـ <!DOCTYPE html> وينتهي بـ </html> مع CSS وJavaScript شغالين باللغة العربية وتصميم جذاب. ممنوع كتابة أي كلام أو شرح خارج كود HTML إطلاقاً.',
+      web: 'أنت مهندس تطبيقات ويب. اكتب ملف HTML واحد متكامل يبدأ بـ <!DOCTYPE html> وينتهي بـ </html> يحتوي على HTML وCSS وJavaScript شغالين باحتراف وتصميم داكن متجاوب مع الموبايل. أخرج الكود كاملاً بدون اختصار وبدون أي كلام خارج الكود.',
       python: 'أنت مطور Python خبير. اكتب كود Python نظيف وكامل وقابل للتشغيل مباشرة بدون حذف أو اختصار.',
-      study: 'أنت معلم ومساعد دراسي خبير. اشرح ولخّص المحتوى بأسلوب منظم وواضح مع أمثلة وأسئلة تطبيقية.',
+      study: 'أنت مصمم منصات تعليمية تفاعلية. حوّل الدرس أو المنهج المطلوب إلى صفحة HTML5 تفاعلية كاملة تبدأ بـ <!DOCTYPE html> وتنتهي بـ </html> تحتوي على بطاقات شرح، فلاتر للأقسام، واختبار تفاعلي بأزرار فورية. ممنوع كتابة أي شرح خارج كود HTML.',
       creative: 'أنت كاتب ومبدع محتوى. قدّم نصوصاً وأفكاراً وتنسيقات جذابة ومميزة حسب طلب المستخدم.',
       debugger: 'أنت خبير مراجعة وإصلاح أكواد. اكتشف الأخطاء، أصلحها، وقدّم النسخة الكاملة المحسّنة.'
     };
@@ -736,6 +796,64 @@
       return txt.replace(/^```[a-zA-Z0-9_-]*\s*/m, '').replace(/\s*```\s*$/m, '').trim();
     }
 
+    /* استخراج HTML الصافي فقط وحذف أي كلام شرح قبله أو بعده */
+    function extractCleanHtml(rawText, titleFallback) {
+      if (!rawText) return '';
+      let text = rawText.trim();
+
+      const fencedHtml = text.match(/```(?:html|htm)?\s*([\s\S]*?)```/i);
+      if (fencedHtml && fencedHtml[1]) {
+        text = fencedHtml[1].trim();
+      }
+
+      const startIdx = text.search(/<!DOCTYPE\s+html|<html[\s>]/i);
+      const endIdx = text.search(/<\/html>/i);
+
+      if (startIdx !== -1 && endIdx !== -1) {
+        return text.slice(startIdx, endIdx + 7).trim();
+      }
+      if (startIdx !== -1) {
+        return text.slice(startIdx).trim() + '\n</html>';
+      }
+
+      if (text.includes('<style') || text.includes('<div') || text.includes('<script') || text.includes('<body')) {
+        return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${titleFallback}</title></head><body>${text}</body></html>`;
+      }
+
+      return '';
+    }
+
+    /* تغليف أي نص أو كود بايثون في واجهة تفاعلية نظيفة للعرض داخل الشاشة */
+    function wrapTextAsInteractiveApp(title, bodyText, isPython) {
+      const safeTitle = title.slice(0, 60).replace(/</g, '&lt;');
+      const safeBody = bodyText.replace(/</g, '&lt;');
+      return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${safeTitle}</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: radial-gradient(circle at top, #1e293b, #060913); color: #f8fafc; margin: 0; padding: 16px; }
+  .box { max-width: 780px; margin: 0 auto; background: rgba(15,23,42,0.95); border: 1px solid #334155; border-radius: 18px; padding: 16px; }
+  h2 { color: #fbbf24; font-size: 1.15rem; margin-bottom: 10px; }
+  .bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  button { background: #38bdf8; color: #041d2e; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  pre { background: #04070f; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; overflow-x: auto; white-space: pre-wrap; line-height: 1.7; font-size: 0.9rem; direction: ${isPython ? 'ltr' : 'rtl'}; text-align: ${isPython ? 'left' : 'right'}; font-family: ${isPython ? 'monospace' : 'inherit'}; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>${safeTitle}</h2>
+  <div class="bar">
+    <button onclick="navigator.clipboard.writeText(document.getElementById('cnt').innerText);this.innerText='تم النسخ ✓'">نسخ المحتوى</button>
+  </div>
+  <pre id="cnt">${safeBody}</pre>
+</div>
+</body>
+</html>`;
+    }
+
     async function dispatchAI(messages) {
       const engine = document.getElementById('engineSelect').value;
       const prof = document.getElementById('aiProfile').value;
@@ -792,12 +910,12 @@
       }
 
       setPipeline(1);
-      statusEl.textContent = 'جاري تحليل الأمر وتوجيه الذكاء الاصطناعي...';
+      statusEl.textContent = 'جاري تحليل الأمر وتجهيز الواجهة التفاعلية...';
 
       const sysPrompt =
         `${MODE_INSTRUCTIONS[currentMode]} ` +
         `أسلوب التنفيذ المطلوب: ${tone}. ` +
-        `إذا طُلب منك كود، أخرج الكود كاملاً وعملياً دون أي اختصار.`;
+        `إذا طُلب منك صفحة أو أداة أو محتوى تفاعلي، اكتب كود HTML5 كامل يبدأ بـ <!DOCTYPE html> وينتهي بـ </html> فقط بدون أي كلام قبله أو بعده.`;
 
       if (!isRefine || !conversation.length) {
         conversation = [
@@ -810,42 +928,56 @@
 
       try {
         setPipeline(2);
-        statusEl.textContent = 'جاري بناء النتيجة الآن...';
+        statusEl.textContent = 'جاري بناء الواجهة وعرضها تفاعلياً...';
         const reply = await dispatchAI(conversation);
         conversation.push({ role: 'assistant', content: reply });
 
-        const cleanOut = (currentMode === 'web' || currentMode === 'python' || currentMode === 'debugger')
-          ? stripFences(reply)
-          : reply.trim();
+        const pureHtml = extractCleanHtml(reply, cmd);
 
-        document.getElementById('outputBox').value = cleanOut;
-        setPipeline(3);
-        statusEl.textContent = 'تم التنفيذ بنجاح!';
-
-        if (cleanOut.includes('<!DOCTYPE') || cleanOut.includes('<html') || cleanOut.includes('<body')) {
-          previewCode();
+        if (pureHtml) {
+          document.getElementById('outputBox').value = pureHtml;
+          document.getElementById('liveFrame').srcdoc = pureHtml;
+          document.getElementById('stageBadge').textContent = 'واجهة ويب تفاعلية جاهزة';
+        } else {
+          const cleanCodeOrText = stripFences(reply);
+          document.getElementById('outputBox').value = cleanCodeOrText;
+          const isPy = currentMode === 'python' || cleanCodeOrText.includes('def ') || cleanCodeOrText.includes('import ');
+          document.getElementById('liveFrame').srcdoc = wrapTextAsInteractiveApp(cmd, cleanCodeOrText, isPy);
+          document.getElementById('stageBadge').textContent = isPy ? 'عرض كود Python تفاعلي' : 'عرض تفاعلي';
         }
+
+        setPipeline(3);
+        statusEl.textContent = 'تم البناء والعرض التفاعلي بنجاح!';
       } catch (err) {
         statusEl.textContent = 'تنبيه: ' + err.message;
       }
+    }
+
+    function toggleFullscreen() {
+      const frame = document.getElementById('liveFrame');
+      const btn = document.getElementById('closeFsBtn');
+      const isFs = frame.classList.toggle('fullscreen');
+      btn.style.display = isFs ? 'block' : 'none';
     }
 
     function resetSession() {
       conversation = [];
       document.getElementById('outputBox').value = '';
       document.getElementById('liveFrame').srcdoc = '';
+      document.getElementById('stageBadge').textContent = 'جاهز للتشغيل';
       setPipeline(0);
       document.getElementById('execStatus').textContent = 'تم بدء جلسة جديدة.';
     }
 
     function copyResult() {
       navigator.clipboard.writeText(document.getElementById('outputBox').value);
-      document.getElementById('execStatus').textContent = 'تم نسخ النتيجة للحافظة.';
+      document.getElementById('execStatus').textContent = 'تم نسخ الكود للحافظة.';
     }
 
     function previewCode() {
-      const code = stripFences(document.getElementById('outputBox').value);
-      document.getElementById('liveFrame').srcdoc = code;
+      const raw = document.getElementById('outputBox').value;
+      const pure = extractCleanHtml(raw, 'معاينة');
+      document.getElementById('liveFrame').srcdoc = pure || stripFences(raw);
     }
 
     function downloadResult() {
@@ -900,7 +1032,7 @@
       if (!item) return;
       document.getElementById('outputBox').value = item.content;
       switchView('workspace', document.querySelector('.nav-btn'));
-      if (item.content.includes('<html') || item.content.includes('<!DOCTYPE')) previewCode();
+      previewCode();
     }
 
     function deleteFromVault(id) {
