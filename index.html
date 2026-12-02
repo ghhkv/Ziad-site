@@ -320,64 +320,6 @@
       background: rgba(245, 158, 11, 0.12);
     }
 
-    .stage-wrap {
-      border: 1px solid #334155;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #090d16;
-      margin-bottom: 10px;
-    }
-
-    .stage-bar {
-      background: #0f172a;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #1e293b;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    iframe#liveFrame {
-      width: 100%;
-      height: 460px;
-      border: none;
-      background: #ffffff;
-      display: block;
-    }
-
-    iframe#liveFrame.fullscreen {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 9999;
-    }
-
-    .close-fs {
-      display: none;
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      z-index: 10000;
-      background: #ef4444;
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-    }
-
-    .code-drawer {
-      display: none;
-      margin-top: 10px;
-    }
-
-    .code-drawer.open { display: block; }
-
     .output-editor {
       width: 100%;
       min-height: 240px;
@@ -401,6 +343,15 @@
 
     @media (max-width: 640px) {
       .toolbar-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    iframe.preview-frame {
+      width: 100%;
+      min-height: 300px;
+      background: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      margin-top: 12px;
     }
 
     .font-card {
@@ -455,8 +406,6 @@
   </style>
 </head>
 <body>
-  <button id="closeFsBtn" class="close-fs" onclick="toggleFullscreen()">✕ إغلاق ملء الشاشة</button>
-
   <div class="container">
     <header class="topbar">
       <div class="top-meta">
@@ -464,7 +413,7 @@
         <span class="status-pill"><span class="dot"></span><span id="activeEngineBadge">المحرك: POLLINATIONS</span></span>
       </div>
       <h1>𝒁𝑰𝑨𝑫 • ULTRA AGENT STUDIO</h1>
-      <p class="subtitle">بوابة موحدة لجميع أنواع الذكاء الاصطناعي، وبناء الأدوات، وعرض تفاعلي فوري، واستوديو الزخرفة السريعة</p>
+      <p class="subtitle">بوابة موحدة لجميع أنواع الذكاء الاصطناعي، وبناء الأدوات، واستوديو الزخرفة السريعة</p>
     </header>
 
     <nav class="nav-tabs">
@@ -536,14 +485,13 @@
         <label>أوامر سريعة جاهزة:</label>
         <div class="presets">
           <button class="preset-btn" onclick="applyPreset('web', 'ابني لي أداة ويب لتحويل الصور إلى ملصقات بحجم 512x512 مع قص دائري أو مربع وزر تحميل مباشر.')">صانع ملصقات واتساب</button>
-          <button class="preset-btn" onclick="applyPreset('web', 'انشئ صفحة ويب تفاعلية منسقة بألوان رائعة تحتوي على منهج اللغة العربية للصف الاول الثانوي دفعة 2027 مع بطاقات دروس واختبار تفاعلي')">منهج عربي 1 ثانوي 2027</button>
           <button class="preset-btn" onclick="applyPreset('python', 'اكتب لعبة بايثون نصية متكاملة فيها نظام صحة وهجوم وعلاج ومستويات وحفظ أعلى نتيجة.')">لعبة بايثون كاملة</button>
           <button class="preset-btn" onclick="applyPreset('web', 'ابني لي لوحة مهام ومذاكرة يومية بوضع ليلي وحفظ تلقائي.')">منظم مذاكرة ومهام</button>
           <button class="preset-btn" onclick="applyPreset('creative', 'اكتب لي رسالة قصيرة راقية ومزخرفة بالعامية المصرية.')">رسالة مزخرفة</button>
         </div>
 
         <label for="commandInput">اكتب أمرك أو الأداة اللي عايز تبنيها دلوقتي</label>
-        <textarea id="commandInput" placeholder="اكتب أي أمر تطلبه... الـ Agent هيفهم نوعه وينفذه ويعرضه تفاعلياً فوراً."></textarea>
+        <textarea id="commandInput" placeholder="اكتب أي أمر تطلبه... الـ Agent هيفهم نوعه وينفذه فوراً."></textarea>
 
         <div class="btn-grid">
           <button class="btn btn-gold" onclick="executeCommand(false)">تنفيذ الأمر الآن</button>
@@ -554,11 +502,8 @@
 
       <div class="card">
         <div class="card-title">
-          <span>2. مسار التنفيذ والعرض التفاعلي</span>
-          <div style="display:flex;gap:6px;">
-            <button class="preset-btn" onclick="toggleFullscreen()">⛶ ملء الشاشة</button>
-            <button class="preset-btn" onclick="resetSession()">جلسة جديدة</button>
-          </div>
+          <span>2. مسار التنفيذ والنتيجة</span>
+          <button class="preset-btn" onclick="resetSession()">جلسة جديدة</button>
         </div>
 
         <div class="pipeline">
@@ -567,24 +512,16 @@
           <div id="step3" class="step-pill">3. جاهز للتشغيل</div>
         </div>
 
-        <div class="stage-wrap">
-          <div class="stage-bar">
-            <span>شاشة العرض التفاعلي المباشر</span>
-            <span id="stageSourceBadge">جاهز</span>
-          </div>
-          <iframe id="liveFrame" class="preview-frame" style="margin-top:0;border:none;border-radius:0;" sandbox="allow-scripts allow-forms allow-modals allow-downloads" title="معاينة حية للأداة"></iframe>
-        </div>
+        <textarea id="outputBox" class="output-editor" spellcheck="false" placeholder="النتيجة أو الكود الكامل هيظهر هنا..."></textarea>
 
         <div class="toolbar-4">
-          <button class="btn btn-dark" onclick="toggleCodeDrawer()">إظهار / إخفاء الكود</button>
-          <button class="btn btn-cyan" onclick="copyResult()">نسخ الكود / الناتج</button>
+          <button class="btn btn-cyan" onclick="copyResult()">نسخ</button>
+          <button class="btn btn-dark" onclick="previewCode()">معاينة حية</button>
           <button class="btn btn-purple" onclick="downloadResult()">تنزيل كملف</button>
           <button class="btn btn-green" onclick="saveToVault()">حفظ بالمكتبة</button>
         </div>
 
-        <div id="codeDrawer" class="code-drawer">
-          <textarea id="outputBox" class="output-editor" spellcheck="false" placeholder="النتيجة أو الكود الكامل هيظهر هنا..."></textarea>
-        </div>
+        <iframe id="liveFrame" class="preview-frame" title="معاينة حية للأداة"></iframe>
       </div>
     </section>
 
@@ -690,7 +627,6 @@
     let currentMode = 'universal';
     let currentDecoStyle = 'stars';
     let conversation = [];
-    let currentHtmlStage = '';
 
     const MODE_INSTRUCTIONS = {
       universal: 'أنت وكيل ذكاء اصطناعي شامل للمطور زياد. نفّذ أي أمر يطلبه المستخدم بدقة واحتراف في أي مجال.',
@@ -800,73 +736,6 @@
       return txt.replace(/^```[a-zA-Z0-9_-]*\s*/m, '').replace(/\s*```\s*$/m, '').trim();
     }
 
-    function extractPureHtml(raw, fallbackTitle) {
-      if (!raw) return '';
-      let text = raw.trim();
-      const fenced = text.match(/```(?:html|htm)?\s*([\s\S]*?)```/i);
-      if (fenced && fenced[1]) text = fenced[1].trim();
-
-      const start = text.search(/<!DOCTYPE\s+html|<html[\s>]/i);
-      const end = text.search(/<\/html>/i);
-      if (start !== -1 && end !== -1) return text.slice(start, end + 7).trim();
-      if (start !== -1) return text.slice(start).trim() + '\n</html>';
-
-      if (text.includes('<style') || text.includes('<div') || text.includes('<script')) {
-        return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${fallbackTitle}</title></head><body>${text}</body></html>`;
-      }
-      return '';
-    }
-
-    function buildInteractiveFallback(prompt) {
-      const safeTitle = prompt.slice(0, 64).replace(/</g, '&lt;');
-      return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>${safeTitle}</title>
-<style>
-  body { font-family: system-ui, sans-serif; background: radial-gradient(circle at top, #1e293b, #060913); color: #f8fafc; padding: 18px; margin: 0; }
-  .panel { max-width: 720px; margin: 0 auto; background: rgba(15,23,42,0.92); border: 1px solid #334155; border-radius: 18px; padding: 18px; }
-  h2 { color: #fbbf24; margin-bottom: 6px; font-size: 1.2rem; }
-  p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 14px; }
-  input, button { width: 100%; padding: 11px 12px; border-radius: 12px; margin-bottom: 10px; font-family: inherit; font-size: 0.95rem; }
-  input { background: #090d16; color: #fff; border: 1px solid #475569; }
-  button { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #041d2e; font-weight: 800; border: none; cursor: pointer; }
-  .item { background: #0b1222; border: 1px solid #1e293b; border-radius: 12px; padding: 11px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-</style>
-</head>
-<body>
-<div class="panel">
-  <h2>${safeTitle}</h2>
-  <p>واجهة تفاعلية فورية — أضف عناصر أو اختبر التفاعل مباشرة:</p>
-  <input id="itemInput" type="text" placeholder="اكتب عنصراً أو ملاحظة جديدة..." />
-  <button onclick="addRow()">إضافة عنصر تفاعلي</button>
-  <div id="rows"></div>
-</div>
-<script>
-  function addRow() {
-    const inp = document.getElementById('itemInput');
-    const v = inp.value.trim();
-    if (!v) return;
-    const div = document.createElement('div');
-    div.className = 'item';
-    div.innerHTML = '<span>' + v.replace(/</g, '&lt;') + '</span><button style="width:auto;padding:5px 11px;margin:0;background:#ef4444;color:#fff;" onclick="this.parentElement.remove()">حذف</button>';
-    document.getElementById('rows').prepend(div);
-    inp.value = '';
-  }
-<\/script>
-</body>
-</html>`;
-    }
-
-    function renderInteractiveStage(htmlCode, label) {
-      currentHtmlStage = htmlCode;
-      document.getElementById('outputBox').value = htmlCode;
-      document.getElementById('liveFrame').srcdoc = htmlCode;
-      document.getElementById('stageSourceBadge').textContent = label;
-    }
-
     async function dispatchAI(messages) {
       const engine = document.getElementById('engineSelect').value;
       const prof = document.getElementById('aiProfile').value;
@@ -884,7 +753,7 @@
         });
         if (!res.ok) throw new Error('تعذر الاتصال بمحرك Pollinations (' + res.status + ')');
         const data = await res.json();
-        return { text: data.choices?.[0]?.message?.content || '', source: 'Pollinations AI' };
+        return data.choices?.[0]?.message?.content || '';
       }
 
       let url = 'https://openrouter.ai/api/v1/chat/completions';
@@ -909,7 +778,7 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error?.message || ('خطأ من المحرك: ' + res.status));
-      return { text: data.choices?.[0]?.message?.content || '', source: engine.toUpperCase() };
+      return data.choices?.[0]?.message?.content || '';
     }
 
     async function executeCommand(isRefine) {
@@ -928,7 +797,7 @@
       const sysPrompt =
         `${MODE_INSTRUCTIONS[currentMode]} ` +
         `أسلوب التنفيذ المطلوب: ${tone}. ` +
-        `عند طلب صفحة أو أداة ويب، أخرج كود HTML5 كاملاً يبدأ بـ <!DOCTYPE html> وينتهي بـ </html> دون أي كلام خارج الكود.`;
+        `إذا طُلب منك كود، أخرج الكود كاملاً وعملياً دون أي اختصار.`;
 
       if (!isRefine || !conversation.length) {
         conversation = [
@@ -941,50 +810,30 @@
 
       try {
         setPipeline(2);
-        statusEl.textContent = 'جاري بناء النتيجة وعرضها تفاعلياً...';
-        const res = await dispatchAI(conversation);
-        conversation.push({ role: 'assistant', content: res.text });
+        statusEl.textContent = 'جاري بناء النتيجة الآن...';
+        const reply = await dispatchAI(conversation);
+        conversation.push({ role: 'assistant', content: reply });
 
-        const pureHtml = extractPureHtml(res.text, cmd);
-        if (pureHtml) {
-          renderInteractiveStage(pureHtml, res.source + ' • تفاعلي');
-        } else {
-          const cleanOut = (currentMode === 'web' || currentMode === 'python' || currentMode === 'debugger')
-            ? stripFences(res.text)
-            : res.text.trim();
-          document.getElementById('outputBox').value = cleanOut;
-          const wrappedText = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>body{font-family:system-ui,sans-serif;background:#090d16;color:#f8fafc;padding:18px;white-space:pre-wrap;line-height:1.7;}</style></head><body>${cleanOut.replace(/</g, '&lt;')}</body></html>`;
-          document.getElementById('liveFrame').srcdoc = wrappedText;
-          document.getElementById('stageSourceBadge').textContent = res.source;
+        const cleanOut = (currentMode === 'web' || currentMode === 'python' || currentMode === 'debugger')
+          ? stripFences(reply)
+          : reply.trim();
+
+        document.getElementById('outputBox').value = cleanOut;
+        setPipeline(3);
+        statusEl.textContent = 'تم التنفيذ بنجاح!';
+
+        if (cleanOut.includes('<!DOCTYPE') || cleanOut.includes('<html') || cleanOut.includes('<body')) {
+          previewCode();
         }
-
-        setPipeline(3);
-        statusEl.textContent = 'تم التنفيذ والعرض بنجاح!';
       } catch (err) {
-        const fallbackHtml = buildInteractiveFallback(cmd);
-        renderInteractiveStage(fallbackHtml, 'المحرك التفاعلي المدمج');
-        setPipeline(3);
-        statusEl.textContent = 'تم العرض التفاعلي الفوري (' + err.message + ')';
+        statusEl.textContent = 'تنبيه: ' + err.message;
       }
-    }
-
-    function toggleFullscreen() {
-      const frame = document.getElementById('liveFrame');
-      const btn = document.getElementById('closeFsBtn');
-      const isFs = frame.classList.toggle('fullscreen');
-      btn.style.display = isFs ? 'block' : 'none';
-    }
-
-    function toggleCodeDrawer() {
-      document.getElementById('codeDrawer').classList.toggle('open');
     }
 
     function resetSession() {
       conversation = [];
-      currentHtmlStage = '';
       document.getElementById('outputBox').value = '';
       document.getElementById('liveFrame').srcdoc = '';
-      document.getElementById('stageSourceBadge').textContent = 'جاهز';
       setPipeline(0);
       document.getElementById('execStatus').textContent = 'تم بدء جلسة جديدة.';
     }
@@ -992,6 +841,11 @@
     function copyResult() {
       navigator.clipboard.writeText(document.getElementById('outputBox').value);
       document.getElementById('execStatus').textContent = 'تم نسخ النتيجة للحافظة.';
+    }
+
+    function previewCode() {
+      const code = stripFences(document.getElementById('outputBox').value);
+      document.getElementById('liveFrame').srcdoc = code;
     }
 
     function downloadResult() {
@@ -1046,9 +900,7 @@
       if (!item) return;
       document.getElementById('outputBox').value = item.content;
       switchView('workspace', document.querySelector('.nav-btn'));
-      if (item.content.includes('<html') || item.content.includes('<!DOCTYPE')) {
-        renderInteractiveStage(item.content, 'من المكتبة');
-      }
+      if (item.content.includes('<html') || item.content.includes('<!DOCTYPE')) previewCode();
     }
 
     function deleteFromVault(id) {
@@ -1063,7 +915,7 @@
       st.textContent = 'جاري اختبار الاتصال...';
       try {
         const res = await dispatchAI([{ role: 'user', content: 'اكتب كلمة: جاهز' }]);
-        st.textContent = 'نجح الاتصال! رد المحرك: ' + res.text.trim();
+        st.textContent = 'نجح الاتصال! رد المحرك: ' + res.trim();
       } catch (e) {
         st.textContent = 'فشل الاتصال: ' + e.message;
       }
