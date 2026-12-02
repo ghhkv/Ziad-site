@@ -10,9 +10,8 @@
   <style>
     :root {
       --bg-deep: #04060d;
-      --bg-surface: rgba(13, 19, 34, 0.72);
-      --bg-card: rgba(17, 25, 44, 0.68);
-      --bg-input: rgba(7, 11, 21, 0.85);
+      --bg-card: rgba(17, 25, 44, 0.72);
+      --bg-input: rgba(7, 11, 21, 0.88);
       --border: rgba(255, 255, 255, 0.09);
       --border-hi: rgba(255, 255, 255, 0.18);
       --text: #f8fafc;
@@ -47,9 +46,8 @@
     .container { max-width: 960px; margin: 0 auto; }
 
     .topbar {
-      background: linear-gradient(155deg, rgba(22, 32, 56, 0.85), rgba(9, 13, 24, 0.92));
+      background: linear-gradient(155deg, rgba(22, 32, 56, 0.88), rgba(9, 13, 24, 0.94));
       backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-hi);
       box-shadow: var(--shadow-xl), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       border-radius: 24px;
@@ -85,7 +83,6 @@
       font-size: 0.78rem;
       font-weight: 800;
       direction: ltr;
-      letter-spacing: 0.4px;
     }
 
     .status-pill {
@@ -107,34 +104,23 @@
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 10px var(--emerald);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(1.25); }
     }
 
     h1 {
       font-size: 1.72rem;
       font-weight: 900;
-      letter-spacing: 0.3px;
       background: linear-gradient(95deg, #ffffff 0%, #fde68a 45%, #7dd3fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 3px;
-    }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
 
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: rgba(9, 13, 24, 0.75);
+      background: rgba(9, 13, 24, 0.8);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       padding: 6px;
@@ -156,7 +142,7 @@
       font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
     }
 
     .nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
@@ -164,21 +150,15 @@
     .nav-btn.active {
       background: linear-gradient(135deg, var(--gold), #ea580c);
       color: #ffffff;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255,255,255,0.3);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.32);
     }
 
-    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view { display: none; }
     .view.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
 
     .card {
       background: var(--bg-card);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       border-radius: 22px;
@@ -219,37 +199,15 @@
       transition: all 0.2s ease;
     }
 
-    .mode-chip:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-      transform: translateY(-1px);
-    }
-
     .mode-chip.selected {
       border-color: var(--cyan);
       background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(14, 116, 144, 0.12));
-      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
-    .mode-chip strong {
-      display: block;
-      font-size: 0.88rem;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
+    .mode-chip strong { display: block; font-size: 0.88rem; color: #ffffff; margin-bottom: 2px; }
+    .mode-chip span { font-size: 0.75rem; color: var(--muted); display: block; }
 
-    .mode-chip span {
-      font-size: 0.75rem;
-      color: var(--muted);
-      display: block;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
 
     input, select, textarea {
       width: 100%;
@@ -262,38 +220,19 @@
       margin-bottom: 12px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
-    }
-
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
     textarea { min-height: 105px; resize: vertical; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
     @media (max-width: 640px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 13px;
-    }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
 
     .preset-btn {
       background: rgba(30, 41, 59, 0.75);
@@ -305,13 +244,6 @@
       font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.18s;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--gold-light);
-      color: #fff;
-      background: rgba(245, 158, 11, 0.14);
     }
 
     .preset-btn.active-style {
@@ -320,11 +252,7 @@
       color: var(--gold-light);
     }
 
-    .btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn {
       width: 100%;
@@ -335,32 +263,19 @@
       font-weight: 800;
       font-size: 0.91rem;
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.2s ease;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .btn:active { transform: scale(0.98); }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28); }
-    .btn-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #041d2e; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); }
-    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #041d2e; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; }
     .btn-purple { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; }
     .btn-pink { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; }
     .btn-dark { background: rgba(30, 41, 59, 0.85); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.22); }
 
-    .status-line {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--cyan);
-      min-height: 22px;
-    }
+    .status-line { margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: var(--cyan); min-height: 22px; }
 
-    .pipeline {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 
     .step-pill {
       background: var(--bg-input);
@@ -371,20 +286,10 @@
       font-size: 0.79rem;
       font-weight: 700;
       color: var(--muted);
-      transition: 0.25s;
     }
 
-    .step-pill.done {
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.12);
-    }
-
-    .step-pill.working {
-      border-color: rgba(245, 158, 11, 0.5);
-      color: var(--gold-light);
-      background: rgba(245, 158, 11, 0.14);
-    }
+    .step-pill.done { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .step-pill.working { border-color: rgba(245, 158, 11, 0.5); color: var(--gold-light); background: rgba(245, 158, 11, 0.14); }
 
     .stage-box {
       margin-top: 12px;
@@ -392,7 +297,6 @@
       border-radius: 18px;
       overflow: hidden;
       background: #060a14;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
     .stage-header {
@@ -406,26 +310,10 @@
       color: #cbd5e1;
     }
 
-    .window-dots {
-      display: inline-flex;
-      gap: 5px;
-      align-items: center;
-    }
+    .window-dots { display: inline-flex; gap: 5px; align-items: center; }
+    .window-dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-    .window-dots i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    iframe.preview-frame {
-      width: 100%;
-      min-height: 470px;
-      background: #ffffff;
-      border: none;
-      display: block;
-    }
+    iframe.preview-frame { width: 100%; min-height: 470px; background: #ffffff; border: none; display: block; }
 
     iframe.preview-frame.fullscreen {
       position: fixed;
@@ -449,7 +337,6 @@
       font-family: inherit;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
     }
 
     .output-editor {
@@ -468,16 +355,8 @@
       text-align: left;
     }
 
-    .toolbar-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .toolbar-4 { grid-template-columns: repeat(2, 1fr); }
-    }
+    .toolbar-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 640px) { .toolbar-4 { grid-template-columns: repeat(2, 1fr); } }
 
     .progress-track {
       width: 100%;
@@ -496,12 +375,7 @@
       transition: width 0.35s ease;
     }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 
     .stat-box {
       background: var(--bg-input);
@@ -540,11 +414,7 @@
       gap: 10px;
     }
 
-    .font-sample {
-      font-size: 1rem;
-      color: #f8fafc;
-      word-break: break-word;
-    }
+    .font-sample { font-size: 1rem; color: #f8fafc; word-break: break-word; }
 
     .vault-item {
       background: var(--bg-input);
@@ -554,14 +424,7 @@
       margin-bottom: 10px;
     }
 
-    .vault-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
+    .vault-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .vault-title { color: var(--cyan); font-weight: 800; font-size: 0.95rem; }
     .vault-tag {
       font-size: 0.74rem;
@@ -571,13 +434,7 @@
       border-radius: 999px;
       font-weight: 700;
     }
-    .vault-preview {
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-bottom: 10px;
-      max-height: 52px;
-      overflow: hidden;
-    }
+    .vault-preview { color: var(--muted); font-size: 0.82rem; margin-bottom: 10px; max-height: 52px; overflow: hidden; }
   </style>
 </head>
 <body>
@@ -594,11 +451,11 @@
     </header>
 
     <nav class="nav-tabs">
-      <button class="nav-btn active" onclick="switchView('workspace', this)">غرفة التنفيذ</button>
-      <button class="nav-btn" onclick="switchView('autoSolver', this)">أداة الحل التلقائي</button>
-      <button class="nav-btn" onclick="switchView('decoStudio', this)">الزخرفة السريعة</button>
-      <button class="nav-btn" onclick="switchView('toolbox', this)">أدوات ذكية</button>
-      <button class="nav-btn" onclick="switchView('engines', this)">المحركات والمكتبة</button>
+      <button class="nav-btn active" data-view="workspace" onclick="switchView('workspace', this)">غرفة التنفيذ</button>
+      <button class="nav-btn" data-view="autoSolver" onclick="switchView('autoSolver', this)">أداة الحل التلقائي</button>
+      <button class="nav-btn" data-view="decoStudio" onclick="switchView('decoStudio', this)">الزخرفة السريعة</button>
+      <button class="nav-btn" data-view="toolbox" onclick="switchView('toolbox', this)">أدوات ذكية</button>
+      <button class="nav-btn" data-view="engines" onclick="switchView('engines', this)">المحركات والمكتبة</button>
     </nav>
 
     <!-- 1. غرفة التنفيذ الرئيسية -->
@@ -1007,8 +864,9 @@
     function switchView(viewId, btn) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(viewId).classList.add('active');
-      btn.classList.add('active');
+      const targetView = document.getElementById(viewId);
+      if (targetView) targetView.classList.add('active');
+      if (btn) btn.classList.add('active');
       if (viewId === 'engines') renderVault();
     }
 
@@ -1321,3 +1179,135 @@
           <div class="vault-head">
             <span class="vault-title">${item.title}</span>
             <span class="vault-tag">${item.mode} • ${item.date}</span>
+          </div>
+          <div class="vault-preview">${item.content.replace(/</g, '&lt;')}</div>
+          <div class="btn-grid">
+            <button class="btn btn-dark" onclick="openFromVault(${item.id})">فتح في غرفة التنفيذ</button>
+            <button class="btn btn-dark" style="color:#fca5a5;" onclick="deleteFromVault(${item.id})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openFromVault(id) {
+      const items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('outputBox').value = item.content;
+      switchView('workspace', document.querySelector('.nav-btn[data-view="workspace"]'));
+      previewCode();
+    }
+
+    function deleteFromVault(id) {
+      let items = JSON.parse(localStorage.getItem('ziad_ultra_vault') || '[]');
+      items = items.filter(x => x.id !== id);
+      localStorage.setItem('ziad_ultra_vault', JSON.stringify(items));
+      renderVault();
+    }
+
+    async function testEngine() {
+      const st = document.getElementById('engineStatus');
+      st.textContent = 'جاري اختبار الاتصال...';
+      try {
+        const res = await dispatchAI([{ role: 'user', content: 'اكتب كلمة: جاهز' }]);
+        st.textContent = 'نجح الاتصال! رد المحرك: ' + res.trim();
+      } catch (e) {
+        st.textContent = 'فشل الاتصال: ' + e.message;
+      }
+    }
+
+    function pickDecoStyle(btn) {
+      document.querySelectorAll('#decoStyles .preset-btn').forEach(b => b.classList.remove('active-style'));
+      btn.classList.add('active-style');
+      currentDecoStyle = btn.dataset.style;
+      generateDecorations();
+    }
+
+    function tatweelArabic(text) {
+      return text.replace(/([بتثجحخسشصضطظعغفقكلمنهي])(?=[ابتثجحخدذرزسشصضطظعغفقكلمنهوي])/g, '$1ـ');
+    }
+
+    function formatByStyle(text, style) {
+      switch (style) {
+        case 'stars':
+          return `✧･ﾟ: ✧･ﾟ: ${text} :･ﾟ✧:･ﾟ✧`;
+        case 'royal':
+          return `╔══════════════════════╗\n   ${text}\n╚══════════════════════╝`;
+        case 'gaming':
+          return `꧁༒☬ ${text} ☬༒꧂`;
+        case 'hearts':
+          return `♡ ⑅ ⁺ ˖˚ ${text} ˚˖ ⁺ ⑅ ♡`;
+        case 'team':
+          return `✧･ﾟ: ${text} :･ﾟ✧\n— 𝒁𝑰𝑨𝑫 | ^°🅶🅾🅻🅳🅴🅽🆃🅴🅰🅼^° —`;
+        case 'tatweel':
+          return tatweelArabic(text);
+        default:
+          return text;
+      }
+    }
+
+    function generateDecorations() {
+      const raw = document.getElementById('decoSource').value.trim() || '𝒁𝑰𝑨𝑫';
+      const out = document.getElementById('decoOutput');
+      if (currentDecoStyle === 'all') {
+        const styles = ['stars', 'royal', 'gaming', 'hearts', 'team', 'tatweel'];
+        out.value = styles.map(s => formatByStyle(raw, s)).join('\n\n────────────────────\n\n');
+      } else {
+        out.value = formatByStyle(raw, currentDecoStyle);
+      }
+    }
+
+    function copyDeco() {
+      navigator.clipboard.writeText(document.getElementById('decoOutput').value);
+      alert('تم نسخ الزخرفة!');
+    }
+
+    function mapEnFont(str, upperStart, lowerStart) {
+      return Array.from(str).map(ch => {
+        const code = ch.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(upperStart + (code - 65));
+        if (code >= 97 && code <= 122) return String.fromCodePoint(lowerStart + (code - 97));
+        return ch;
+      }).join('');
+    }
+
+    function renderFancyFonts() {
+      const txt = document.getElementById('fancyEnInput').value.trim() || 'ZIAD';
+      const styles = [
+        { name: 'Bold Italic', val: mapEnFont(txt, 0x1D468, 0x1D482) },
+        { name: 'Gothic / Fraktur', val: mapEnFont(txt, 0x1D504, 0x1D51E) },
+        { name: 'Script', val: mapEnFont(txt, 0x1D4D0, 0x1D4EA) },
+        { name: 'Double-Struck', val: mapEnFont(txt, 0x1D538, 0x1D552) },
+        { name: 'Squared', val: Array.from(txt.toUpperCase()).map(c => (c >= 'A' && c <= 'Z') ? String.fromCodePoint(0x1F130 + c.charCodeAt(0) - 65) : c).join('') }
+      ];
+      document.getElementById('fancyFontsList').innerHTML = styles.map(s => `
+        <div class="font-card">
+          <div class="font-sample">${s.val}</div>
+          <button class="preset-btn" onclick="navigator.clipboard.writeText('${s.val.replace(/'/g, "\\'")}')">نسخ</button>
+        </div>
+      `).join('');
+    }
+
+    function saveQuickNote() {
+      localStorage.setItem('ziad_quick_note', document.getElementById('quickNoteInput').value);
+      document.getElementById('noteStatus').textContent = 'تم الحفظ تلقائياً على جهازك.';
+    }
+
+    function runCodeCleaner() {
+      const raw = document.getElementById('cleanCodeInput').value;
+      document.getElementById('cleanCodeInput').value = stripFences(raw);
+    }
+
+    function copyCleaned() {
+      navigator.clipboard.writeText(document.getElementById('cleanCodeInput').value);
+      alert('تم نسخ الكود النظيف!');
+    }
+
+    updateSolverCourses();
+    loadEngineConfig();
+    document.getElementById('quickNoteInput').value = localStorage.getItem('ziad_quick_note') || '';
+    generateDecorations();
+    renderFancyFonts();
+  </script>
+</body>
+</html>
